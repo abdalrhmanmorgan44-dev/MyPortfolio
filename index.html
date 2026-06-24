@@ -1,0 +1,3474 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الموقع الرسمي للمستشار البرمجي | مستر عبد الرحمن مرجان</title>
+    
+    <style>
+        /* تعريف الألوان الماسية الزاهية فائقة الخفة */
+        :root {
+            --bg-main: #060814;
+            --card-bg: #0d1126;
+            --diamond-cyan: #00f2fe;
+            --ruby-pink: #ff007f;
+            --emerald-green: #00ff87;
+            --sapphire-blue: #4facfe;
+            --topaz-gold: #f9d976;
+            --text-main: #ffffff;
+            --text-sub: #8fa0c6;
+        }
+
+        /* تصفير الإعدادات وتسريع التمرير */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth; /* تجعل الأزرار تنقلك للسكاشن بنعومة تفاعلية */
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* شريط التمرير */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-main);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(var(--ruby-pink), var(--diamond-cyan));
+            border-radius: 10px;
+        }
+
+        /* قائمة التنقل التفاعلية - أزرارها تنقل المستخدم حقيقياً */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: #090d22;
+            border-bottom: 2px solid #141b3a;
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 800;
+            background: linear-gradient(45deg, var(--diamond-cyan), var(--ruby-pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-sub);
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 600;
+            padding: 8px 12px;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+        }
+
+        /* تأثير تفاعلي عند تمرير الماوس أو الضغط على أزرار النافبار */
+        .nav-links a:hover {
+            color: var(--diamond-cyan);
+            background: rgba(0, 242, 254, 0.08);
+        }
+
+        /* حاوية المحتوى الرئيسي */
+        .container {
+            max-width: 1100px;
+            margin: 100px auto 40px auto;
+            padding: 0 20px;
+        }
+
+        /* واجهة الترحيب الأساسية */
+        .hero {
+            text-align: center;
+            padding: 40px 0 60px 0;
+        }
+
+        .hero h1 {
+            font-size: 3.2rem;
+            font-weight: 900;
+            background: linear-gradient(45deg, var(--ruby-pink), var(--diamond-cyan), var(--emerald-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-sub);
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* الكروت والمقاطع - خفيفة وبدون فلاتر تقيلة لضمان طيران الموقع */
+        .panel {
+            background-color: var(--card-bg);
+            border: 1px solid #192248;
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        }
+
+        .panel-title {
+            font-size: 1.8rem;
+            color: var(--topaz-gold);
+            margin-bottom: 20px;
+            border-bottom: 1px solid #192248;
+            padding-bottom: 10px;
+        }
+
+        /* مختبر الأكواد التفاعلي الحي */
+        .playground-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        @media (max-width: 800px) {
+            .playground-grid { grid-template-columns: 1fr; }
+        }
+
+        .editor-container textarea {
+            width: 100%;
+            height: 250px;
+            background: #04060f;
+            color: var(--topaz-gold);
+            border: 1px solid #192248;
+            border-radius: 10px;
+            padding: 15px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 1rem;
+            resize: none;
+            outline: none;
+        }
+
+        .screen-container iframe {
+            width: 100%;
+            height: 250px;
+            background: #ffffff;
+            border: none;
+            border-radius: 10px;
+        }
+
+        /* أزرار تفاعلية حقيقية تتأثر بالضغط */
+        .btn-action {
+            background: linear-gradient(45deg, var(--emerald-green), var(--sapphire-blue));
+            border: none;
+            color: #060814;
+            padding: 12px 30px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 30px;
+            cursor: pointer;
+            margin-top: 15px;
+            box-shadow: 0 4px 15px rgba(0, 255, 135, 0.2);
+            transition: transform 0.1s ease, box-shadow 0.2s;
+        }
+
+        .btn-action:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 255, 135, 0.4);
+        }
+
+        .btn-action:active {
+            transform: translateY(1px); /* تأثير ضغط حقيقي للزرار */
+        }
+
+        /* شبكة اللغات الـ 15 الكاملة */
+        .matrix-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+        }
+
+        .matrix-card {
+            background: #090d22;
+            border: 1px solid #192248;
+            border-radius: 12px;
+            padding: 20px 15px;
+            text-align: center;
+        }
+
+        .matrix-card:hover {
+            border-color: var(--ruby-pink);
+        }
+
+        .lang-icon {
+            font-size: 2.5rem;
+            margin-bottom: 8px;
+        }
+
+        .lang-title {
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+            color: #ffffff;
+        }
+
+        .bar-container {
+            background: #141b3a;
+            height: 6px;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--sapphire-blue), var(--diamond-cyan));
+            width: 0%;
+            transition: width 1s ease-out; /* حركة البارات خفيفة وسريعة */
+        }
+
+        /* سكشن المسارات والكورسات تفاعلي */
+        .course-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #090d22;
+            border: 1px solid #192248;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+        }
+
+        @media (max-width: 600px) {
+            .course-row { flex-direction: column; text-align: center; gap: 15px; }
+        }
+
+        .course-details h3 {
+            color: var(--diamond-cyan);
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+
+        .course-details p {
+            color: var(--text-sub);
+            font-size: 0.95rem;
+        }
+
+        .btn-enroll {
+            background: transparent;
+            border: 2px solid var(--diamond-cyan);
+            color: var(--diamond-cyan);
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-enroll:hover {
+            background: var(--diamond-cyan);
+            color: #060814;
+        }
+
+        /* لوحة الشرف للطلاب المتفوقين */
+        .students-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+        }
+
+        .student-card {
+            background: #090d22;
+            border: 1px solid #192248;
+            border-top: 3px solid var(--emerald-green);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .student-pic {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="#top" class="logo">Mr. Abdulrahman Morgan 💎</a>
+        <ul class="nav-links">
+            <li><a href="#top">الرئيسية</a></li>
+            <li><a href="#lab">مختبر الأكواد</a></li>
+            <li><a href="#skills">مصفوفة اللغات</a></li>
+            <li><a href="#courses">المسارات</a></li>
+        </ul>
+    </nav>
+
+    <div class="container" id="top">
+
+        <header class="hero">
+            <h1>مستر عبد الرحمن مرجان</h1>
+            <p>خبير تطوير البرمجيات ومُعلم الأجيال البرمجية الواعدة. نأخذك من الصفر الاحترافي إلى عمق بناء الأنظمة الذكية بأسلوب مبتكر فريد وسلس.</p>
+        </header>
+
+        <section class="panel" id="lab">
+            <h2 class="panel-title">⚡ Live Code Playground | بيئة التطوير التجريبية</h2>
+            <div class="playground-grid">
+                <div class="editor-container">
+                    <textarea id="code-box" placeholder="اكتب كود الويب هنا...">
+<div style="text-align: center; padding: 30px; font-family: sans-serif;">
+    <h1 style="color: #ff007f; margin-bottom: 5px;">مرحباً بكم عند مستر مرجان! 🔥</h1>
+    <p style="color: #4facfe; font-size: 1.1rem;">اكتب أي كود عدله هنا واضغط تشغيل فوراً.</p>
+</div></textarea>
+                </div>
+                <div class="screen-container">
+                    <iframe id="output-screen"></iframe>
+                </div>
+            </div>
+            <button class="btn-action" onclick="executeCode()">تحديث وتشغيل الكود الآن 🚀</button>
+        </section>
+
+        <section class="panel" id="skills">
+            <h2 class="panel-title">🔮 مصفوفة المهارات واللغات التقنية الـ 15</h2>
+            <div class="matrix-grid">
+                
+                <div class="matrix-card">
+                    <div class="lang-icon">🐍</div>
+                    <div class="lang-title">Python</div>
+                    <div class="bar-container"><div class="bar-fill" data-width="95%"></div></div>
+                </div>
+
+                <div class="matrix-card">
+                    <div class="lang-icon">⚙️</div>
+                    <div class="lang-title">C++</div>
+                    <div class="bar-container"><div class="bar-fill" data-width="92%"></div></div>
+                </div>
+
+                <div class="matrix-card">
+                    <div class="lang-icon">💻</div>
+                    <div class="lang-title">C#</div>
+                    <div class="bar-container"><div class="bar-fill" data-width="90%"></div></div>
+                </div>
+
+                <div class="matrix-card">
+                    <div class="lang-icon">🔌</div>
+                    <div class="lang-title">C Language</div>
+                    <div class="bar-container"><div class="bar-fill" data-width="85%"></div></div>
+                </div>
+
+                <div class="matrix-card">
+                    <div class="lang-icon">🦀</div>
+                    <div class="lang-title">Rust</div>
+                    <div class="bar-container"><div class="bar-fill" data-width="80%"></div></div>
+                </div>
+
+                <div class="matrix-card">
+                    <div class="lang-icon">🌐</div>
+                    <div class="lang-title">JavaScript</div>
+                    <div class="bar-container"><div class="bar-fill" data-width="93%"></div></div>
+                </div>
+
+                <div class="matrix-card">
+                    <div class="lang-icon">📄</div>
+                    <div class="lang-title">HTML5</div>
+                    <div class="bar-container"><div class="bar-fill" data-width="98%"></div></div>
+                </div>
+
+                <div class="matrix-card">
+                    <div class="lang-icon">🎨</div>
+                    <div class="lang-title">CSS3</div>
+                    <div class="bar-container"><div class="bar-fill" data-width="95%"></div></div>
+                </div>
+
+                <div class="matrix-card">
+                    <div class="lang-icon">🗄️</div>
+                    <div class="lang-title">SQL</div>
+                    <div class="bar-container"><div class="bar-fill" data-width="88%"></div></div>
+                </div>
+
+                <div class="matrix-card">
+                    <div class="lang-icon">☕</div>
+                    <div class="lang-title">Java</div>
+                    <div class="bar-container"><div class="bar-fill" data-width="87%"></div></div>
+                </div>
+
+                <div class="matrix-card">
+                    <div class="lang-icon">📘</div>
+                    <div class="lang-title">TypeScript</div>
+                    <div class="bar-container"><div class="bar-fill" data-width="85%"></div></div>
+                </div>
+
+                <div class="matrix-card">
+                    <div class="lang-icon">🐘</div>
+                    <div class="lang-title">PHP</div>
+                    <div class="bar-container"><div class="bar-fill" data-width="82%"></div></div>
+                </div>
+
+                <div class="matrix-card">
+                    <div class="lang-icon">💎</div>
+                    <div class="lang-title">Ruby</div>
+                    <div class="bar-container"><div class="bar-fill" data-width="78%"></div></div>
+                </div>
+
+                <div class="matrix-card">
+                    <div class="lang-icon">🐹</div>
+                    <div class="lang-title">Go Lang</div>
+                    <div class="bar-container"><div class="bar-fill" data-width="80%"></div></div>
+                </div>
+
+                <div class="matrix-card">
+                    <div class="lang-icon">🐦</div>
+                    <div class="lang-title">Swift</div>
+                    <div class="bar-container"><div class="bar-fill" data-width="83%"></div></div>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="panel" id="courses">
+            <h2 class="panel-title">📚 المسارات البرمجية المتاحة حالياً</h2>
+            <div class="courses-list">
+                
+                <div class="course-row">
+                    <div class="course-details">
+                        <h3>معسكر احتراف لغة بايثون الشامل</h3>
+                        <p>تغطية كاملة من الأساسيات إلى بناء برامج الذكاء الاصطناعي وتحليل البيانات.</p>
+                    </div>
+                    <button class="btn-enroll" onclick="alert('تم تحويلك لصفحة الحجز لمسار بايثون بنجاح مع مستر مرجان! 🔥')">احجز مقعدك</button>
+                </div>
+
+                <div class="course-row">
+                    <div class="course-details">
+                        <h3>مسار هندسة البرمجيات وتطبيقات الموبايل بـ C#</h3>
+                        <p>بناء برامج سطح المكتب، قواعد البيانات المتقدمة، وتطبيقات الموبايل القوية.</p>
+                    </div>
+                    <button class="btn-enroll" onclick="alert('تم تحويلك لصفحة الحجز لمسار سي شارب بنجاح مع مستر مرجان! 🔥')">احجز مقعدك</button>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="panel">
+            <h2 class="panel-title">🏆 لوحة الشرف | مبرمجي المستقبل المتفوقين</h2>
+            <div class="students-grid">
+                <div class="student-card">
+                    <div class="student-pic">👨‍💻</div>
+                    <h3>أحمد محمد</h3>
+                    <p style="color: var(--topaz-gold);">نظام إدارة ذكي بـ Python</p>
+                </div>
+                <div class="student-card">
+                    <div class="student-pic">👩‍💻</div>
+                    <h3>سارة علي</h3>
+                    <p style="color: var(--topaz-gold);">لعبة ثنائية الأبعاد بـ C++</p>
+                </div>
+                <div class="student-card">
+                    <div class="student-pic">👨‍💻</div>
+                    <h3>محمود كريم</h3>
+                    <p style="color: var(--topaz-gold);">موقع ويب تفاعلي بـ JavaScript</p>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        // دالة تشغيل كود المحرر وعرضه الحي فوراً داخل الـ Iframe
+        function executeCode() {
+            const userCode = document.getElementById("code-box").value;
+            const iframeScreen = document.getElementById("output-screen").contentWindow.document;
+            iframeScreen.open();
+            iframeScreen.write(userCode);
+            iframeScreen.close();
+        }
+
+        // تشغيل الوظائف تلقائياً عند فتح الصفحة بكفاءة عالية وبدون لاج
+        window.addEventListener('DOMContentLoaded', () => {
+            // تشغيل معمل الأكواد الأولي
+            executeCode();
+
+            // تعبئة بارات المهارات الـ 15 فوراً بأنيميشن سريع وخفيف للرامات
+            const fills = document.querySelectorAll('.bar-fill');
+            fills.forEach(bar => {
+                const widthAttr = bar.getAttribute('data-width');
+                bar.style.width = widthAttr;
+            });
+        });
+    </script>
+</body>
+</html>
+<style>
+        /* ستايل النافذة المنبثقة لحجز المسارات */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(4, 5, 15, 0.85);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 2000;
+            transition: opacity 0.3s ease;
+        }
+
+        /* عند تفعيل النافذة */
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .booking-modal {
+            background: #0d1126;
+            border: 2px solid var(--diamond-cyan);
+            border-radius: 20px;
+            width: 90%;
+            max-width: 500px;
+            padding: 30px;
+            box-shadow: 0 15px 40px rgba(0, 242, 254, 0.2);
+            position: relative;
+            transform: scale(0.8);
+            transition: transform 0.3s ease;
+        }
+
+        .modal-overlay.active .booking-modal {
+            transform: scale(1);
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px; right: 15px;
+            background: transparent;
+            border: none;
+            color: var(--ruby-pink);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .modal-title {
+            color: var(--topaz-gold);
+            font-size: 1.6rem;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        /* تنسيق حقول الإدخال */
+        .form-group {
+            margin-bottom: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .form-group label {
+            color: var(--text-sub);
+            font-size: 0.95rem;
+        }
+
+        .form-group input {
+            background: #05070f;
+            border: 1px solid #192248;
+            border-radius: 8px;
+            padding: 12px;
+            color: #ffffff;
+            font-size: 1rem;
+            outline: none;
+        }
+
+        .form-group input:focus {
+            border-color: var(--diamond-cyan);
+        }
+
+        .btn-submit-form {
+            width: 100%;
+            background: linear-gradient(45deg, var(--emerald-green), var(--sapphire-blue));
+            border: none;
+            color: #060814;
+            padding: 14px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        /* ستايل زر الواتساب العائم */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 25px;
+            left: 25px;
+            background-color: #25d366;
+            color: white;
+            border-radius: 50%;
+            width: 60px; height: 60px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 30px;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+            z-index: 1500;
+            text-decoration: none;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.6);
+        }
+    </style>
+
+    <div class="modal-overlay" id="bookingModalOverlay">
+        <div class="booking-modal">
+            <button class="close-modal" onclick="closeBookingModal()">✕</button>
+            <h3 class="modal-title" id="modalCourseTitle">تأكيد حجز المسار البرمجي</h3>
+            
+            <form action="https://formsubmit.co/abdalrhmanmorgan44@gmail.com" method="POST" id="bookingForm">
+                
+                <input type="hidden" name="_next" value="https://formsubmit.co/thanks">
+                <input type="hidden" name="_captcha" value="false">
+                
+                <input type="hidden" name="المسار المطلوب" id="hiddenCourseInput">
+                
+                <div class="form-group">
+                    <label>الاسم ثلاثي:</label>
+                    <input type="text" name="اسم الطالب" placeholder="اكتب اسمك الكامل هنا" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>رقم الهاتف (واتساب):</label>
+                    <input type="tel" name="رقم الهاتف" placeholder="اكتب رقمك المتاح" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>البريد الإلكتروني للطالب:</label>
+                    <input type="email" name="بريد الطالب" placeholder="اكتب بريدك الإلكتروني" required>
+                </div>
+                
+                <button type="submit" class="btn-submit-form">تأكيد الحجز وإرسال البيانات 🚀</button>
+            </form>
+        </div>
+    </div>
+
+    <a href="https://wa.me/201098491796" class="whatsapp-float" target="_blank" title="تواصل مباشرة عبر الواتساب">
+        <svg viewBox="0 0 32 32" style="width:32px; height:32px; fill:white; margin-top:5px;">
+            <path d="M16 2a13 13 0 0 0-11.27 19.51L3 29l7.74-2a13 13 0 1 0 5.26-25zm0 24a11 11 0 0 1-5.63-1.54l-.4-.24-4.59 1.2 1.23-4.48-.26-.41A11 11 0 1 1 16 26zm6.38-8.7c-.35-.18-2.07-1-2.4-1.12s-.57-.18-.81.18-1 1.21-1.19 1.43-.43.24-.78.06a9.82 9.82 0 0 1-2.88-1.78 10.83 10.83 0 0 1-2-2.47c-.2-.35-.02-.54.16-.71s.35-.41.53-.62a2.37 2.37 0 0 0 .35-.59.65.65 0 0 0-.03-.62c-.09-.18-.81-2-1.11-2.72s-.59-.59-.81-.6h-.69a1.33 1.33 0 0 0-1 .46c-.33.37-1.29 1.26-1.29 3.08s1.32 3.58 1.5 3.84 2.59 4 6.3 5.6a20.65 20.65 0 0 0 2.1.66 5 5 0 0 0 2.29.14 3.75 3.75 0 0 0 2.45-1.72 3 3 0 0 0 .21-1.72c-.1-.14-.36-.23-.71-.41z"/>
+        </svg>
+    </a>
+
+    <script>
+        // دالة تفاعلية لفتح شاشة الحجز وتمرير اسم الكورس تلقائياً
+        function openBookingModal(courseName) {
+            document.getElementById("modalCourseTitle").innerText = "حجز: " + courseName;
+            document.getElementById("hiddenCourseInput").value = courseName;
+            document.getElementById("bookingModalOverlay").classList.add("active");
+        }
+
+        // دالة غلق الشاشة
+        function closeBookingModal() {
+            document.getElementById("bookingModalOverlay").classList.remove("active");
+        }
+
+        // ربط أزرار "احجز مقعدك" القديمة بالوظيفة التفاعلية الجديدة تلقائياً
+        document.addEventListener("DOMContentLoaded", () => {
+            const enrollButtons = document.querySelectorAll('.btn-enroll');
+            
+            if(enrollButtons[0]) {
+                enrollButtons[0].setAttribute('onclick', "openBookingModal('معسكر احتراف لغة بايثون الشامل')");
+            }
+            if(enrollButtons[1]) {
+                enrollButtons[1].setAttribute('onclick', "openBookingModal('مسار هندسة البرمجيات وتطبيقات الموبايل بـ C#')");
+            }
+        });
+    </script>
+    <script>
+        // الكود الجديد ده بيصلح الفورم القديمة أوتوماتيكياً من غير ما تلمسها أنت بنفسك
+        document.addEventListener("DOMContentLoaded", () => {
+            const currentForm = document.getElementById('bookingForm');
+            
+            if (currentForm) {
+                // تعديل الرابط ليكون محمي ومباشر بنسبة 100%
+                currentForm.setAttribute('action', 'https://formsubmit.co/abdalrhmanmorgan44@gmail.com');
+                
+                // منع الضغط المزدوج والتكرار المسبب للخطأ المزعج
+                currentForm.addEventListener('submit', function(e) {
+                    const submitButton = currentForm.querySelector('button[type="submit"]');
+                    if (submitButton) {
+                        submitButton.disabled = true;
+                        submitButton.innerText = "جاري إرسال حجزك لمستر مرجان... ⏳";
+                        submitButton.style.opacity = "0.6";
+                        submitButton.style.cursor = "not-allowed";
+                    }
+                });
+            }
+        });
+    </script>
+    <!-- ======================================================= -->
+    <!--   القطعة الكبرى: تحديث الأيقونات الرسمية + الشروحات الشاملة + الحجز المزدوج   -->
+    <!-- ======================================================= -->
+
+    <style>
+        /* ستايل نافذة الشرح المتقدمة */
+        .lang-modal-overlay {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(3, 5, 12, 0.9);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 5000;
+            transition: opacity 0.3s ease;
+            direction: rtl;
+        }
+
+        .lang-modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .lang-modal-card {
+            background: #090d22;
+            border: 2px solid #00f2fe;
+            border-radius: 20px;
+            width: 95%;
+            max-width: 700px;
+            max-height: 85vh;
+            overflow-y: auto;
+            padding: 30px;
+            box-shadow: 0 20px 50px rgba(0, 242, 254, 0.25);
+            position: relative;
+            transform: scale(0.8);
+            transition: transform 0.3s ease;
+        }
+
+        .lang-modal-overlay.active .lang-modal-card {
+            transform: scale(1);
+        }
+
+        .close-lang-modal {
+            position: absolute;
+            top: 15px; left: 15px;
+            background: #ff4a5a;
+            border: none;
+            color: white;
+            width: 35px; height: 35px;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+        }
+
+        .lang-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            border-bottom: 2px solid #1a234d;
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+
+        .lang-header img {
+            width: 50px;
+            height: 50px;
+            object-fit: contain;
+        }
+
+        .lang-header h2 {
+            color: #f9d976;
+            font-size: 1.8rem;
+            margin: 0;
+        }
+
+        .lang-detail-section {
+            margin-bottom: 20px;
+        }
+
+        .lang-detail-section h4 {
+            color: #00f2fe;
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .lang-detail-section p, .lang-detail-section ul {
+            color: #cbd5e1;
+            font-size: 1rem;
+            line-height: 1.7;
+            margin: 0 0 10px 0;
+            padding-right: 15px;
+        }
+
+        /* تنسيق فورم الحجز المزدوج داخل اللغة */
+        .lang-booking-box {
+            background: #050714;
+            border: 1px solid #1e295d;
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 25px;
+        }
+
+        .lang-booking-box h3 {
+            color: #00ff87;
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .lang-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        @media (max-width: 600px) {
+            .lang-form { grid-template-columns: 1fr; }
+        }
+
+        .lang-form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .lang-form-group label {
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+
+        .lang-form-group input {
+            background: #0d1126;
+            border: 1px solid #1e295d;
+            border-radius: 6px;
+            padding: 10px;
+            color: white;
+            outline: none;
+        }
+
+        .lang-form-group input:focus {
+            border-color: #00f2fe;
+        }
+
+        .btn-lang-submit {
+            grid-column: span 2;
+            background: linear-gradient(45deg, #00ff87, #00f2fe);
+            color: #020617;
+            border: none;
+            padding: 12px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        @media (max-width: 600px) {
+            .btn-lang-submit { grid-column: span 1; }
+        }
+
+        /* تعديلات مصفوفة اللغات الأصلية بالموقع لجعلها احترافية */
+        .grid-item, [class*="card"], [class*="lang"] {
+            cursor: pointer !important;
+        }
+        .grid-item img, [class*="card"] img {
+            width: 45px !important;
+            height: 45px !important;
+            object-fit: contain !important;
+        }
+    </style>
+
+    <!-- الهيكل العام للنافذة المنبثقة الذكية للشروحات والحجز -->
+    <div class="lang-modal-overlay" id="langModal">
+        <div class="lang-modal-card">
+            <button class="close-lang-modal" onclick="closeLangModal()">✕</button>
+            
+            <div class="lang-header">
+                <img id="modalLangIcon" src="" alt="">
+                <h2 id="modalLangTitle">اسم اللغة</h2>
+            </div>
+
+            <div class="lang-body">
+                <div class="lang-detail-section">
+                    <h4>💡 ما هي هذه اللغة وماذا تصنع بها؟</h4>
+                    <p id="modalLangDesc">الشرح العام للغة...</p>
+                </div>
+
+                <div class="lang-detail-section">
+                    <h4>💼 الوظائف ومجالات العمل في الشركات:</h4>
+                    <p id="modalLangJobs">الوظائف...</p>
+                </div>
+
+                <div class="lang-detail-section">
+                    <h4>🎓 كيف سأفيدك في تعلمها معي بالمعسكر؟</h4>
+                    <p id="modalLangBenefits">الفوائد...</p>
+                </div>
+
+                <div class="lang-detail-section">
+                    <h4>⏳ مدة الدراسة الاحترافية بالكامل:</h4>
+                    <p id="modalLangDuration" style="font-weight: bold; color: #f9d976;"></p>
+                </div>
+            </div>
+
+            <!-- فورمة الحجز المزدوج الفورية -->
+            <div class="lang-booking-box">
+                <h3>🚀 احجز مقعدك الآن في هذا المسار (إيميل + واتساب)</h3>
+                <form id="langBookingForm" action="https://formsubmit.co/abdalrhmanmorgan44@gmail.com" method="POST" onsubmit="handleDoubleRouting(event)">
+                    <input type="hidden" name="_captcha" value="false">
+                    <input type="hidden" name="اللغة المطلوبة للحجز" id="hiddenLangInput">
+                    
+                    <div class="lang-form">
+                        <div class="lang-form-group">
+                            <label>الاسم ثلاثي:</label>
+                            <input type="text" name="اسم الطالب" id="langStudentName" placeholder="اكتب اسمك الكامل" required>
+                        </div>
+                        <div class="lang-form-group">
+                            <label>رقم الواتساب:</label>
+                            <input type="tel" name="رقم الهاتف" id="langStudentPhone" placeholder="اكتب رقمك الشخصي" required>
+                        </div>
+                        <div class="lang-form-group" style="grid-column: span 2;">
+                            <label>البريد الإلكتروني:</label>
+                            <input type="email" name="بريد الطالب" id="langStudentEmail" placeholder="اكتب بريدك الإلكتروني" required>
+                        </div>
+                        <button type="submit" class="btn-lang-submit">تأكيد الحجز وإرسال البيانات للاتجاهين 📥</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // قاعدة بيانات الشروحات والبيانات الرسمية لكل اللغات
+        const technicalLanguagesData = {
+            "Python": {
+                title: "لغة بايثون (Python)",
+                icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg",
+                desc: "اللغة رقم واحد عالمياً في مجالات الذكاء الاصطناعي، وتحليل البيانات، وتطوير برمجيات الويب الخلفية. تتميز بسهولتها وقوتها العملاقة.",
+                jobs: "مهندس ذكاء اصطناعي (AI Engineer)، مطور ويب (Backend Developer باستخدام Django/Flask)، عالم بيانات (Data Scientist).",
+                benefits: "هتتعلم معايا من الصفر تماماً لحد بناء مشاريع ذكاء اصطناعي حقيقية، وأنظمة ويب متكاملة، وهخليك جاهز تماماً لسوق العمل ومواجهة أسئلة الإنترفيو.",
+                duration: "من 5 إلى 6 شهور من التطبيق العملي والمكثف مستمر معاك خطوة بخطوة."
+            },
+            "C++": {
+                title: "لغة سي بلس بلس (++C)",
+                icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg",
+                desc: "لغة عتيدة وقوية جداً، هي أساس فهم البرمجة وهندسة البرمجيات، وتستخدم في بناء الأنظمة السريعة، الألعاب الضخمة، والأنظمة المدمجة.",
+                jobs: "مطور ألعاب (Game Developer باستخدام Unreal Engine)، مهندس أنظمة مدمجة (Embedded Systems)، مطور برمجيات النظم الفائقة السرعة.",
+                benefits: "هتفهم معايا الكمبيوتر شغال إزاي من جوه، وهندرس هياكل البيانات والخوارزميات (Data Structures & Algorithms) بأعلى مستوى يخليك مهندس برمجيات حقيقي عبقري.",
+                duration: "6 شهور من التأسيس البرمجي المتين وبناء المشاريع الضخمة."
+            },
+            "C#": {
+                title: "لغة سي شارب (#C)",
+                icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/csharp/csharp-original.svg",
+                desc: "اللغة المدعومة بالكامل من شركة مايكروسوفت، وهي الأقوى في بناء تطبيقات الويندوز، وتطبيقات الموبايل الكبيرة، وأنظمة الشركات العملاقة.",
+                jobs: "مطور برمجيات مؤسسات (Enterprise Dev)، مطور ويب (ASP.NET Web Developer)، ومطور ألعاب باستخدام محرك Unity.",
+                benefits: "هعلمك إزاي تبني تطبيقات موبايل مذهلة، ومواقع ويب قوية وآمنة جداً بتتحمل ملايين المستخدمين بنظام هندسي متكامل.",
+                duration: "5 إلى 6 شهور شاملة التطبيق الاحترافي."
+            },
+            "C Language": {
+                title: "لغة سي (C)",
+                icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/c/c-original.svg",
+                desc: "أم لغات البرمجة، لغة النظام الأساسية التي بنيت عليها أنظمة التشغيل مثل ويندوز ولينكس. تمنحك تحكماً مطلقاً في الذاكرة والعتاد.",
+                jobs: "مطوري أنظمة تشغيل، مهندسي عتاد، والعمل في برمجة الرقاقات الإلكترونية والسيارات الذكية.",
+                benefits: "هتاخد معايا التأسيس اللي بيفرق المبرمج المحترف عن الهاوي، والتحكم في الذاكرة والمؤشرات (Pointers) بأسلوب هندسي فريد.",
+                duration: "5 شهور من الدراسة والتطبيق والنحت البرمجي المستمر."
+            },
+            "Rust": {
+                title: "لغة روست (Rust)",
+                icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/rust/rust-original.svg",
+                desc: "اللغة الأكثر أماناً وسرعة في العصر الحديث، والبديل المباشر للغة C++ في الشركات العالمية كـ Google وMicrosoft بفضل حمايتها الفائقة للذاكرة.",
+                jobs: "مهندس نظم (Systems Engineer)، مطور برمجيات سحابية، ومطور تقنيات البلوكشين (Blockchain Developer).",
+                benefits: "هخليك تدخل تخصص حديث ومطلوب جداً عالمياً بمرتبات خيالية، وتتعلم معايير الأمان البرمجي القصوى في كتابة الأكواد.",
+                duration: "6 شهور من الإبحار في عالم هندسة النظم الحديثة."
+            },
+            "PHP": {
+                title: "لغة بي إتش بي (PHP)",
+                icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg",
+                desc: "لغة الويب الأشهر على الإطلاق والتي تشغل أكثر من 75% من مواقع الإنترنت في العالم، وهي أساس نظام الـ WordPress والأنظمة التجارية الكبيرة.",
+                jobs: "مطوّر ويب خلفي (Backend Web Developer باستخدام Laravel)، ومطور متاجر إلكترونية مستقل (Freelancer).",
+                benefits: "هعلمك إزاي تبني لوحات تحكم ومواقع متكاملة ومتاجر إلكترونية قابلة للبيع المباشر عشان تبدأ تطلع منها فلوس وتشتغل فريلانس بسرعة.",
+                duration: "5 شهور من التدريب العملي المكثف والمشاريع الحقيقية."
+            },
+            "Go Lang": {
+                title: "لغة جو (Go Lang)",
+                icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/go/go-original.svg",
+                desc: "اللغة العملاقة التي طورتها شركة Google لبناء خوادم فائقة السرعة تتحمل مليارات الطلبات في نفس اللحظة بمرونة تامة وبدون أي تهنيج.",
+                jobs: "مهندس خوادم ومطوّر سحابي (Cloud & DevOps Engineer)، ومطور بنية تحتية للشركات الكبرى وسيرفرات الجيمز.",
+                benefits: "هتتعلم معايا أسرار الـ Concurrency والـ Microservices بكفاءة عالية، مما يجعلك مبرمجاً نادراً ومطلوباً بقوة في الشركات الناشئة الكبرى.",
+                duration: "5 إلى 6 شهور من التدريب عالي المستوى."
+            },
+            "JavaScript": {
+                title: "لغة جافا سكريبت (JavaScript)",
+                icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg",
+                desc: "لغة الإنترنت الأساسية التي لا غنى عنها لأي موقع؛ تجعل الصفحات تفاعلية وحية بالكامل.",
+                jobs: "مطور واجهات أمامية (Frontend Developer)، مطور ويب شامل (Full Stack Developer).",
+                benefits: "هتتقن معايا تحريك المواقع وربطها بالسيرفرات وبناء تطبيقات ويب حية طلقة وخفيفة.",
+                duration: "5 شهور شاملة التطبيقات التفاعلية المستمرة."
+            },
+            "TypeScript": {
+                title: "لغة تايب سكريبت (TypeScript)",
+                icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg",
+                desc: "التطوير الاحترافي المقوى من مايكروسوفت للغة الجافا سكريبت، تمنع الأخطاء قبل حدوثها وتستخدم في المشاريع الضخمة.",
+                jobs: "مطور تطبيقات ويب كبرى في الشركات العالمية والمؤسسات.",
+                benefits: "هخليك تكتب كود نظيف ومنظم جداً متوافق مع معايير الشركات الكبرى وبناء بنية برمجية صلبة.",
+                duration: "5 شهور لضمان الإتقان الكامل."
+            },
+            "HTML5": {
+                title: "تقنية HTML5",
+                icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg",
+                desc: "الهيكل العظمي والأساس البنائي الثابت لأي موقع إلكتروني أو تطبيق على شبكة الإنترنت.",
+                jobs: "تأسيس جوهري لأي مطور واجهات ويب (Frontend Developer).",
+                benefits: "هتتعلم كتابة كود هيكلي سليم مئة بالمئة ومطابق لمعايير السيو (SEO) لظهور المواقع في جوجل.",
+                duration: "شاملة مع المسارات البرمجية المتكاملة."
+            },
+            "CSS3": {
+                title: "تقنية CSS3",
+                icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg",
+                desc: "مسؤولة الجمال والألوان والتصميمات والمظهر الاحترافي المضيء داخل المواقع والصفحات.",
+                jobs: "مصمم ومطور واجهات المستخدم الاحترافية للمواقع والتطبيقات.",
+                benefits: "هعلمك إزاي تنسق الألوان وتعمل حركات وتأثيرات بصرية خيالية زي المتطورة دي بالظبط وبكل سهولة.",
+                duration: "شاملة مع المسارات البرمجية المتكاملة."
+            },
+            "SQL": {
+                title: "لغة قواعد البيانات (SQL)",
+                icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg",
+                desc: "اللغة المسؤولة عن تنظيم وحفظ واسترجاع بيانات المستخدمين والشركات الضخمة داخل السيرفرات بأمان وسرعة.",
+                jobs: "مدير قواعد بيانات (DBA)، محلل بيانات، ومطور ويب خلفي متكامل.",
+                benefits: "هتدرس معايا إزاي تحمي بيانات الطلاب والمستخدمين وتتعامل مع الجداول الضخمة باحترافية كاملة.",
+                duration: "شاملة مع المسارات البرمجية المتكاملة."
+            },
+            "Java": {
+                title: "لغة جافا (Java)",
+                icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg",
+                desc: "اللغة الشهيرة عالمياً بتوافقها العملاق وبناء تطبيقات الأندرويد الأصلية والأنظمة البنكية الأكثر أماناً.",
+                jobs: "مطور تطبيقات أندرويد (Android Developer)، مطور أنظمة بنكية ومؤسسات كبرى.",
+                benefits: "هتتقن مفهوم البرمجة الكائنية (OOP) بأعلى معاييرها الهندسية المتبعة في أكبر البنوك والشركات.",
+                duration: "6 شهور من النحت والعملي المكثف."
+            },
+            "Ruby": {
+                title: "لغة روبي (Ruby)",
+                icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/ruby/ruby-original.svg",
+                desc: "اللغة الرشيقة المصممة من أجل إسعاد المبرمجين، وتستخدم لبناء الشركات الناشئة سريعة النمو عبر إطار العمل الشهير Rails.",
+                jobs: "مطور ويب سريع للشركات الناشئة والمواقع الفورية الاحترافية.",
+                benefits: "هتتعلم إزاي تحول فكرتك لموقع ويب شغال وجاهز للاستخدام في أيام معدودة وبكفاءة جبارة.",
+                duration: "5 شهور من التطبيق والدراسة الموجهة."
+            },
+            "Swift": {
+                title: "لغة سويفت (Swift)",
+                icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/swift/swift-original.svg",
+                desc: "اللغة الرسمية الحديثة من شركة Apple لبناء تطبيقات الآيفون (iOS)، والآيباد، وساعات آبل بأعلى سرعة وأناقة وتوافق مميز.",
+                jobs: "مطور تطبيقات آيفون (iOS Developer) بمرتبات ممتازة ومطلوبة بكثرة بالخليج والعالم.",
+                benefits: "هعلمك إزاي تبني تطبيقات آيفون احترافية وتنشرها على الـ App Store بشكل مباشر وتبدأ رحلة ربح قوية.",
+                duration: "6 شهور شاملة بناء التطبيقات والرفع على المتجر الرسمى."
+            }
+        };
+
+        // دالة سحرية لتطهير الأيقونات القديمة ووضع الأيقونات الحقيقية فوراً
+        function fixAndNormalizeIcons() {
+            // البحث عن العناصر داخل المصفوفة
+            const gridItems = document.querySelectorAll('.grid-item, [class*="card"]');
+            
+            gridItems.forEach(item => {
+                let textText = item.innerText || "";
+                textText = textText.trim().split('\n')[0].trim(); // لقط الاسم الأول للغة
+                
+                // مطابقة الاسم بقاعدة البيانات لتغيير الأيقونة المزعجة
+                for (let key in technicalLanguagesData) {
+                    if (textText.toLowerCase().includes(key.toLowerCase()) || key.toLowerCase().includes(textText.toLowerCase())) {
+                        
+                        // تغيير الإيموجي أو الصورة القديمة بصورة احترافية حقيقية
+                        let targetImg = item.querySelector('img');
+                        if (!targetImg) {
+                            // لو الكود القديم مكنش فيه تاغ img بنعمل واحد احترافي
+                            item.innerHTML = `<img src="${technicalLanguagesData[key].icon}" alt="${key}"><br><span>${textText}</span>`;
+                        } else {
+                            // تغيير السورس للوجو الحقيقي المباشر
+                            targetImg.src = technicalLanguagesData[key].icon;
+                        }
+                        
+                        // ربط العنصر عند الضغط بفتح الشرح الشامل التابع له
+                        item.setAttribute('onclick', `openLangModal('${key}')`);
+                    }
+                }
+            });
+        }
+
+        // دالة فتح مودال الشرح وتجهيز بيانات الحجز
+        function openLangModal(key) {
+            const data = technicalLanguagesData[key];
+            if (!data) return;
+
+            document.getElementById('modalLangTitle').innerText = data.title;
+            document.getElementById('modalLangIcon').src = data.icon;
+            document.getElementById('modalLangDesc').innerText = data.desc;
+            document.getElementById('modalLangJobs').innerText = data.jobs;
+            document.getElementById('modalLangBenefits').innerText = data.benefits;
+            document.getElementById('modalLangDuration').innerText = data.duration;
+            
+            // تمرير اسم الكورس للفورم المخفية
+            document.getElementById('hiddenLangInput').value = "حجز كورس لغة: " + data.title;
+            
+            // فتح الشاشة
+            document.getElementById('langModal').classList.add('active');
+        }
+
+        function closeLangModal() {
+            document.getElementById('langModal').classList.remove('active');
+        }
+
+        // دالة التوجيه المزدوج الذكي (إرسال الإيميل في الخلفية وتوجيه الواتساب في نفس اللحظة)
+        function handleDoubleRouting(event) {
+            event.preventDefault(); // إيقاف التحميل العادي لتنفيذ الخطة المزدوجة
+            
+            const form = document.getElementById('langBookingForm');
+            const name = document.getElementById('langStudentName').value;
+            const phone = document.getElementById('langStudentPhone').value;
+            const email = document.getElementById('langStudentEmail').value;
+            const chosenCourse = document.getElementById('hiddenLangInput').value;
+
+            // 1. الإرسال الفوري لـ FormSubmit الخاص بإيميلك في الخلفية وبدون تشتيت
+            const formData = new FormData(form);
+            fetch(form.action, {
+                method: 'POST',
+                body: formData,
+                headers: { 'Accept': 'application/json' }
+            });
+
+            // 2. صياغة رسالة واتساب منسقة واحترافية وفتح الشات فوراً برقمك
+            const whatsappText = encodeURIComponent(
+                `👋 السلام عليكم يا مستر عبد الرحمن مرجان، أنا حابب أحجز معاك كورس:\n` +
+                `📝 *${chosenCourse}*\n\n` +
+                `👤 *بياناتي الشخصية:*\n` +
+                `- الاسم ثلاثي: ${name}\n` +
+                `- رقم الهاتف: ${phone}\n` +
+                `- البريد الإلكتروني: ${email}\n\n` +
+                `🚀 برجاء تأكيد حجزي والرد بالتفاصيل وطريقة الدفع يا غالي!`
+            );
+            
+            const whatsappUrl = `https://wa.me/201098491796?text=${whatsappText}`;
+            
+            // فتح الواتساب في نافذة جديدة وغلق نافذة الموقع تلقائياً
+            window.open(whatsappUrl, '_blank');
+            closeLangModal();
+            form.reset();
+        }
+
+        // تشغيل الإصلاح التلقائي الشامل بمجرد فتح الصفحة لضمان السرعة
+        document.addEventListener("DOMContentLoaded", () => {
+            setTimeout(fixAndNormalizeIcons, 300);
+        });
+        window.addEventListener("load", fixAndNormalizeIcons);
+    </script>
+    <!-- ======================================================= -->
+    <!--   القطعة الكبرى النهائية: مصفوفة اللغات الاحترافية البديلة بالكامل   -->
+    <!-- ======================================================= -->
+
+    <style>
+        /* إخفاء سكشن المهارات واللغات القديم تماماً عشان نخلص من الأشكال القديمة */
+        [id*="skills"], [class*="skills"], .skills-section, [id*="matrix"] {
+            display: none !important;
+        }
+
+        /* بناء المصفوفة الاحترافية الجديدة */
+        .pro-matrix-container {
+            background: #060919;
+            padding: 40px 20px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            direction: rtl;
+            border-radius: 20px;
+            margin: 30px auto;
+            max-width: 1200px;
+            border: 1px solid #1e295d;
+        }
+
+        .pro-matrix-title {
+            color: #f9d976;
+            font-size: 1.8rem;
+            text-align: center;
+            margin-bottom: 30px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .pro-languages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 20px;
+        }
+
+        .pro-lang-card {
+            background: #0d122c;
+            border: 1px solid #1e295d;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .pro-lang-card:hover {
+            transform: translateY(-5px);
+            border-color: #00f2fe;
+            box-shadow: 0 10px 25px rgba(0, 242, 254, 0.2);
+        }
+
+        .pro-lang-card img {
+            width: 55px;
+            height: 55px;
+            object-fit: contain;
+            margin-bottom: 12px;
+        }
+
+        .pro-lang-card span {
+            display: block;
+            color: #ffffff;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        /* ستايل نافذة الشرح المتقدمة */
+        .pro-modal-overlay {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(3, 5, 12, 0.92);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 9999;
+            transition: opacity 0.3s ease;
+            direction: rtl;
+        }
+
+        .pro-modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .pro-modal-card {
+            background: #090d22;
+            border: 2px solid #00f2fe;
+            border-radius: 20px;
+            width: 95%;
+            max-width: 680px;
+            max-height: 85vh;
+            overflow-y: auto;
+            padding: 30px;
+            box-shadow: 0 20px 50px rgba(0, 242, 254, 0.3);
+            position: relative;
+            transform: scale(0.8);
+            transition: transform 0.3s ease;
+        }
+
+        .pro-modal-overlay.active .pro-modal-card {
+            transform: scale(1);
+        }
+
+        .pro-close-btn {
+            position: absolute;
+            top: 15px; left: 15px;
+            background: #ff4a5a;
+            border: none;
+            color: white;
+            width: 35px; height: 35px;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+        }
+
+        .pro-modal-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            border-bottom: 2px solid #1a234d;
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+
+        .pro-modal-header img {
+            width: 50px;
+            height: 50px;
+            object-fit: contain;
+        }
+
+        .pro-modal-header h2 {
+            color: #f9d976;
+            font-size: 1.7rem;
+            margin: 0;
+        }
+
+        .pro-detail-sec {
+            margin-bottom: 18px;
+        }
+
+        .pro-detail-sec h4 {
+            color: #00f2fe;
+            font-size: 1.15rem;
+            margin: 0 0 6px 0;
+        }
+
+        .pro-detail-sec p {
+            color: #cbd5e1;
+            font-size: 1rem;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        /* فورم الحجز المزدوج */
+        .pro-booking-box {
+            background: #050714;
+            border: 1px solid #1e295d;
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 25px;
+        }
+
+        .pro-booking-box h3 {
+            color: #00ff87;
+            font-size: 1.25rem;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .pro-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        @media (max-width: 600px) {
+            .pro-form { grid-template-columns: 1fr; }
+        }
+
+        .pro-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .pro-group label {
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+
+        .pro-group input {
+            background: #0d1126;
+            border: 1px solid #1e295d;
+            border-radius: 6px;
+            padding: 10px;
+            color: white;
+            outline: none;
+        }
+
+        .pro-group input:focus {
+            border-color: #00f2fe;
+        }
+
+        .btn-pro-submit {
+            grid-column: span 2;
+            background: linear-gradient(45deg, #00ff87, #00f2fe);
+            color: #020617;
+            border: none;
+            padding: 12px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 8px;
+        }
+
+        @media (max-width: 600px) {
+            .btn-pro-submit { grid-column: span 1; }
+        }
+    </style>
+
+    <!-- الهيكل الجديد والمستقل لمصفوفة اللغات الـ 15 المحدثة بالكامل -->
+    <div class="pro-matrix-container">
+        <div class="pro-matrix-title">🔮 مصفوفة المهارات واللغات التقنية الـ 15 الاحترافية</div>
+        
+        <div class="pro-languages-grid">
+            <div class="pro-lang-card" onclick="openProModal('Python')">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python">
+                <span>Python</span>
+            </div>
+            <div class="pro-lang-card" onclick="openProModal('Cplus')">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg" alt="C++">
+                <span>C++</span>
+            </div>
+            <div class="pro-lang-card" onclick="openProModal('Csharp')">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/csharp/csharp-original.svg" alt="C#">
+                <span>C#</span>
+            </div>
+            <div class="pro-lang-card" onclick="openProModal('Clang')">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/c/c-original.svg" alt="C">
+                <span>C Language</span>
+            </div>
+            <div class="pro-lang-card" onclick="openProModal('Rust')">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/rust/rust-original.svg" alt="Rust">
+                <span>Rust</span>
+            </div>
+            <div class="pro-lang-card" onclick="openProModal('PHP')">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg" alt="PHP">
+                <span>PHP</span>
+            </div>
+            <div class="pro-lang-card" onclick="openProModal('Go')">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/go/go-original.svg" alt="Go">
+                <span>Go Lang</span>
+            </div>
+            <div class="pro-lang-card" onclick="openProModal('JavaScript')">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JavaScript">
+                <span>JavaScript</span>
+            </div>
+            <div class="pro-lang-card" onclick="openProModal('TypeScript')">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg" alt="TypeScript">
+                <span>TypeScript</span>
+            </div>
+            <div class="pro-lang-card" onclick="openProModal('HTML5')">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML5">
+                <span>HTML5</span>
+            </div>
+            <div class="pro-lang-card" onclick="openProModal('CSS3')">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS3">
+                <span>CSS3</span>
+            </div>
+            <div class="pro-lang-card" onclick="openProModal('SQL')">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" alt="SQL">
+                <span>SQL</span>
+            </div>
+            <div class="pro-lang-card" onclick="openProModal('Java')">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" alt="Java">
+                <span>Java</span>
+            </div>
+            <div class="pro-lang-card" onclick="openProModal('Ruby')">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/ruby/ruby-original.svg" alt="Ruby">
+                <span>Ruby</span>
+            </div>
+            <div class="pro-lang-card" onclick="openProModal('Swift')">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/swift/swift-original.svg" alt="Swift">
+                <span>Swift</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة الشرح والحجز المزدوج الفورية -->
+    <div class="pro-modal-overlay" id="proModal">
+        <div class="pro-modal-card">
+            <button class="pro-close-btn" onclick="closeProModal()">✕</button>
+            
+            <div class="pro-modal-header">
+                <img id="pModalIcon" src="" alt="">
+                <h2 id="pModalTitle">اسم اللغة</h2>
+            </div>
+
+            <div class="pro-modal-body">
+                <div class="pro-detail-sec">
+                    <h4>💡 ما هي هذه اللغة وماذا تصنع بها؟</h4>
+                    <p id="pModalDesc">الشرح...</p>
+                </div>
+                <div class="pro-detail-sec">
+                    <h4>💼 الوظائف ومجالات العمل في الشركات:</h4>
+                    <p id="pModalJobs">الوظائف...</p>
+                </div>
+                <div class="pro-detail-sec">
+                    <h4>🎓 كيف سأفيدك في تعلمها معي بالمعسكر؟</h4>
+                    <p id="pModalBenefits">الفوائد...</p>
+                </div>
+                <div class="pro-detail-sec">
+                    <h4>⏳ مدة الدراسة الاحترافية بالكامل:</h4>
+                    <p id="pModalDuration" style="font-weight: bold; color: #f9d976;"></p>
+                </div>
+            </div>
+
+            <div class="pro-booking-box">
+                <h3>🚀 احجز مقعدك الآن في هذا المسار (إيميل + واتساب معاً)</h3>
+                <form id="proBookingForm" action="https://formsubmit.co/abdalrhmanmorgan44@gmail.com" method="POST" onsubmit="sendDoubleRoute(event)">
+                    <input type="hidden" name="_captcha" value="false">
+                    <input type="hidden" name="المسار المطلوب" id="pModalHiddenInput">
+                    
+                    <div class="pro-form">
+                        <div class="pro-group">
+                            <label>الاسم ثلاثي:</label>
+                            <input type="text" id="pName" placeholder="اكتب اسمك الكامل" required>
+                        </div>
+                        <div class="pro-group">
+                            <label>رقم الواتساب:</label>
+                            <input type="tel" id="pPhone" placeholder="اكتب رقمك الشخصي" required>
+                        </div>
+                        <div class="pro-group" style="grid-column: span 2;">
+                            <label>البريد الإلكتروني:</label>
+                            <input type="email" id="pEmail" placeholder="username@gmail.com" required>
+                        </div>
+                        <button type="submit" class="btn-pro-submit">تأكيد الحجز وإرسال البيانات فوراً 📥</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const proData = {
+            "Python": { title: "لغة بايثون (Python)", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg", desc: "اللغة رقم واحد عالمياً في مجالات الذكاء الاصطناعي، وتحليل البيانات، وتطوير برمجيات الويب الخلفية.", jobs: "مهندس ذكاء اصطناعي (AI Engineer)، مطور ويب (Backend Developer)، عالم بيانات (Data Scientist).", benefits: "هتتعلم معايا من الصفر تماماً لحد بناء مشاريع ذكاء اصطناعي وأنظمة ويب متكاملة، وهخليك جاهز تماماً لسوق العمل ومواجهة الشركات.", duration: "من 5 إلى 6 شهور من التطبيق العملي والمكثف خطوة بخطوة." },
+            "Cplus": { title: "لغة سي بلس بلس (++C)", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg", desc: "لغة عتيدة وقوية جداً، هي أساس فهم البرمجة وهندسة البرمجيات، وتستخدم في بناء الأنظمة السريعة والألعاب الضخمة.", jobs: "مطور ألعاب (Game Developer)، مهندس أنظمة مدمجة (Embedded Systems)، مطور برمجيات النظم الفائقة.", benefits: "هتفهم معايا الكمبيوتر شغال إزاي من جوه، وهندرس هياكل البيانات والخوارزميات بأعلى مستوى يخليك مهندس برمجيات حقيقي.", duration: "6 شهور كاملة من التأسيس البرمجي المتين وبناء المشاريع." },
+            "Csharp": { title: "لغة سي شارب (#C)", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/csharp/csharp-original.svg", desc: "اللغة المدعومة بالكامل من شركة مايكروسوفت، وهي الأقوى في بناء تطبيقات الويندوز والموبايل وأنظمة الشركات الكبيرة.", jobs: "مطور برمجيات مؤسسات (Enterprise Dev)، مطور ويب (ASP.NET)، ومطور ألعاب باستخدام محرك Unity.", benefits: "هعلمك إزاي تبني تطبيقات موبايل مذهلة، ومواقع ويب قوية وآمنة جداً بتتحمل ملايين المستخدمين بنظام هندسي متكامل.", duration: "5 إلى 6 شهور شاملة التطبيق الاحترافي." },
+            "Clang": { title: "لغة سي (C)", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/c/c-original.svg", desc: "أم لغات البرمجة، لغة النظام الأساسية التي بنيت عليها أنظمة التشغيل. تمنحك تحكماً مطلقاً في الذاكرة والعتاد.", jobs: "مطوري أنظمة تشغيل، مهندسي عتاد، والعمل في برمجة الرقاقات الإلكترونية والسيارات الذكية.", benefits: "هتاخد معايا التأسيس اللي بيفرق المبرمج المحترف عن الهاوي، والتحكم في الذاكرة والمؤشرات (Pointers) بأسلوب هندسي فريد.", duration: "5 شهور من الدراسة والتطبيق والنحت البرمجي المستمر." },
+            "Rust": { title: "لغة روست (Rust)", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/rust/rust-original.svg", desc: "اللغة الأكثر أماناً وسرعة في العصر الحديث، والبديل المباشر للغة C++ في الشركات العالمية كـ Google وMicrosoft بفضل حمايتها الفائقة للذاكرة.", jobs: "مهندس نظم (Systems Engineer)، مطور برمجيات سحابية، ومطور تقنيات البلوكشين (Blockchain).", benefits: "هخليك تدخل تخصص حديث ومطلب جداً عالمياً بمرتبات خيالية، وتتعلم معايير الأمان البرمجي القصوى في كتابة الأكواد.", duration: "6 شهور من الإبحار في عالم هندسة النظم الحديثة." },
+            "PHP": { title: "لغة بي إتش بي (PHP)", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg", desc: "لغة الويب الأشهر على الإطلاق والتي تشغل أكثر من 75% من مواقع الإنترنت في العالم، وهي أساس نظام الـ WordPress والأنظمة التجارية الكبيرة.", jobs: "مطوّر ويب خلفي (Backend Web Developer باستخدام Laravel)، ومطور متاجر إلكترونية مستقل (Freelancer).", benefits: "هعلمك إزاي تبني لوحات تحكم ومواقع متكاملة ومتاجر إلكترونية قابلة للبيع المباشر عشان تبدأ تطلع منها فلوس وتشتغل فريلانس بسرعة.", duration: "5 شهور من التدريب العملي المكثف والمشاريع الحقيقية." },
+            "Go": { title: "لغة جو (Go Lang)", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/go/go-original.svg", desc: "اللغة العملاقة التي طورتها شركة Google لبناء خوادم فائقة السرعة تتحمل مليارات الطلبات في نفس اللحظة بمرونة تامة وبدون أي تهنيج.", jobs: "مهندس خوادم ومطوّر سحابي (Cloud & DevOps Engineer)، ومطور بنية تحتية للشركات الكبرى وسيرفرات الجيمز.", benefits: "هتتعلم معايا أسرار الـ Concurrency والـ Microservices بكفاءة عالية، مما يجعلك مبرمجاً نادراً ومطلوباً بقوة في الشركات الناشئة الكبرى.", duration: "5 إلى 6 شهور من التدريب عالي المستوى." },
+            "JavaScript": { title: "لغة جافا سكريبت (JavaScript)", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg", desc: "لغة الإنترنت الأساسية التي لا غنى عنها لأي موقع؛ تجعل الصفحات تفاعلية وحية بالكامل.", jobs: "مطور واجهات أمامية (Frontend Developer)، مطور ويب شامل (Full Stack Developer).", benefits: "هتتقن معايا تحريك المواقع وربطها بالسيرفرات وبناء تطبيقات ويب حية طلقة وخفيفة.", duration: "5 شهور شاملة التطبيقات التفاعلية المستمرة." },
+            "TypeScript": { title: "لغة تايب سكريبت (TypeScript)", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg", desc: "التطوير الاحترافي المقوى من مايكروسوفت للغة الجافا سكريبت، تمنع الأخطاء قبل حدوثها وتستخدم في المشاريع الضخمة.", jobs: "مطور تطبيقات ويب كبرى في الشركات العالمية والمؤسسات.", benefits: "هخليك تكتب كود نظيف ومنظم جداً متوافق مع معايير الشركات الكبرى وبناء بنية برمجية صلبة.", duration: "5 شهور لضمان الإتقان الكامل." },
+            "HTML5": { title: "تقنية HTML5", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg", desc: "الهيكل العظمي والأساس البنائي الثابت لأي موقع إلكتروني أو تطبيق على شبكة الإنترنت.", jobs: "تأسيس جوهري لأي مطور واجهات ويب (Frontend Developer).", benefits: "هتتعلم كتابة كود هيكلي سليم مئة بالمئة ومطابق لمعايير السيو (SEO) لظهور المواقع في جوجل.", duration: "شاملة مع المسارات البرمجية المتكاملة بحد أدنى 5 شهور." },
+            "CSS3": { title: "تقنية CSS3", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg", desc: "مسؤولة الجمال والألوان والتصميمات والمظهر الاحترافي المضيء داخل المواقع والصفحات.", jobs: "مصمم ومطور واجهات المستخدم الاحترافية للمواقع والتطبيقات.", benefits: "هعلمك إزاي تنسق الألوان وتعمل حركات وتأثيرات بصرية خيالية زي المتطورة دي بالظبط وبكل سهولة.", duration: "شاملة مع المسارات البرمجية المتكاملة بحد أدنى 5 شهور." },
+            "SQL": { title: "لغة قواعد البيانات (SQL)", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg", desc: "اللغة المسؤولة عن تنظيم وحفظ واسترجاع بيانات المستخدمين والشركات الضخمة داخل السيرفرات بأمان وسرعة.", jobs: "مدير قواعد بيانات (DBA)، محلل بيانات، ومطور ويب خلفي متكامل.", benefits: "هتدرس معايا إزاي تحمي بيانات الطلاب والمستخدمين وتتعامل مع الجداول الضخمة بااحترافية كاملة.", duration: "شاملة مع المسارات البرمجية المتكاملة بحد أدنى 5 شهور." },
+            "Java": { title: "لغة جافا (Java)", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg", desc: "اللغة الشهيرة عالمياً بتوافقها العملاق وبناء تطبيقات الأندرويد الأصلية والأنظمة البنكية الأكثر أماناً.", jobs: "مطور تطبيقات أندرويد (Android Developer)، مطور أنظمة بنكية ومؤسسات كبرى.", benefits: "هتتقن مفهوم البرمجة الكائنية (OOP) بأعلى معاييرها الهندسية المتبعة في أكبر البنوك والشركات.", duration: "6 شهور من النحت والعملي المكثف." },
+            "Ruby": { title: "لغة روبي (Ruby)", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/ruby/ruby-original.svg", desc: "اللغة الرشيقة المصممة من أجل إسعاد المبرمجين، وتستخدم لبناء الشركات الناشئة سريعة النمو عبر إطار العمل الشهير Rails.", jobs: "مطور ويب سريع للشركات الناشئة والمواقع الفورية الاحترافية.", benefits: "هتتعلم إزاي تحول فكرتك لموقع ويب شغال وجاهز للاستخدام في أيام معدودة وبكفاءة جبارة.", duration: "5 شهور من التطبيق والدراسة الموجهة." },
+            "Swift": { title: "لغة سويفت (Swift)", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/swift/swift-original.svg", desc: "اللغة الرسمية الحديثة من شركة Apple لبناء تطبيقات الآيفون (iOS)، والآيباد، وساعات آبل بأعلى سرعة وأناقة وتوافق مميز.", jobs: "مطور تطبيقات آيفون (iOS Developer) بمرتبات ممتازة ومطلوبة بكثرة بالخليج والعالم.", benefits: "هعلمك إزاي تبني تطبيقات آيفون احترافية وتنشرها على الـ App Store بشكل مباشر وتبدأ رحلة ربح قوية.", duration: "6 شهور شاملة بناء التطبيقات والرفع على المتجر الرسمى." }
+        };
+
+        function openProModal(key) {
+            const data = proData[key];
+            if (!data) return;
+            document.getElementById('pModalTitle').innerText = data.title;
+            document.getElementById('pModalIcon').src = data.icon;
+            document.getElementById('pModalDesc').innerText = data.desc;
+            document.getElementById('pModalJobs').innerText = data.jobs;
+            document.getElementById('pModalBenefits').innerText = data.benefits;
+            document.getElementById('pModalDuration').innerText = data.duration;
+            document.getElementById('pModalHiddenInput').value = "حجز كورس لغة: " + data.title;
+            document.getElementById('proModal').classList.add('active');
+        }
+
+        function closeProModal() {
+            document.getElementById('proModal').classList.remove('active');
+        }
+
+        function sendDoubleRoute(e) {
+            e.preventDefault();
+            const form = document.getElementById('proBookingForm');
+            const name = document.getElementById('pName').value;
+            const phone = document.getElementById('pPhone').value;
+            const email = document.getElementById('pEmail').value;
+            const course = document.getElementById('pModalHiddenInput').value;
+
+            // 1. الإرسال في الخلفية للإيميل
+            fetch(form.action, {
+                method: 'POST',
+                body: new FormData(form),
+                headers: { 'Accept': 'application/json' }
+            });
+
+            // 2. صياغة وفتح الواتساب فوراً
+            const text = encodeURIComponent(
+                `👋 السلام عليكم يا مستر عبد الرحمن مرجان، أنا حابب أحجز معاك كورس:\n` +
+                `📝 *${course}*\n\n` +
+                `👤 *بياناتي الشخصية:*\n` +
+                `- الاسم: ${name}\n` +
+                `- الهاتف: ${phone}\n` +
+                `- الإيميل: ${email}\n\n` +
+                `🚀 برجاء تأكيد الحجز والرد بالتفاصيل يا غالي!`
+            );
+            window.open(`https://wa.me/201098491796?text=${text}`, '_blank');
+            closeProModal();
+            form.reset();
+        }
+    </script>
+    <!-- ======================================================= -->
+    <!--   القطعة الكبرى الشاملة: مصفوفة المسارات الاحترافية الكاملة (9 مسارات)   -->
+    <!-- ======================================================= -->
+
+    <style>
+        /* إخفاء سكشن المسارات القديمة تماماً لعدم تكرار المحتوى */
+        [class*="tracks-section"], [id*="tracks"], .tracks-container, [id*="المسارات"], .pro-tracks-container {
+            display: none !important;
+        }
+
+        /* ستايل حاوية المسارات الجديدة الفخمة الشاملة */
+        .all-tracks-container {
+            background: #060919;
+            padding: 50px 20px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            direction: rtl;
+            border-radius: 20px;
+            margin: 40px auto;
+            max-width: 1200px;
+            border: 1px solid #1e295d;
+        }
+
+        .all-tracks-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .all-tracks-header h2 {
+            color: #f9d976;
+            font-size: 1.9rem;
+            font-weight: bold;
+            margin: 0 0 10px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .all-tracks-header p {
+            color: #94a3b8;
+            font-size: 1.05rem;
+            margin: 0;
+        }
+
+        /* تقسيم كروت المسارات */
+        .all-tracks-list {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .track-card-full {
+            background: linear-gradient(135deg, #0d1333 0%, #080b21 100%);
+            border: 1px solid #1e295d;
+            border-radius: 16px;
+            padding: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .track-card-full::before {
+            content: '';
+            position: absolute;
+            top: 0; right: 0; width: 4px; height: 100%;
+            background: linear-gradient(to bottom, #00f2fe, #00ff87);
+            opacity: 0.8;
+        }
+
+        .track-card-full:hover {
+            transform: scale(1.015) translateY(-3px);
+            border-color: #00f2fe;
+            box-shadow: 0 15px 35px rgba(0, 242, 254, 0.15);
+        }
+
+        .track-info-full {
+            flex: 1;
+            padding-left: 20px;
+        }
+
+        .track-tag-full {
+            background: rgba(0, 242, 254, 0.1);
+            color: #00f2fe;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 12px;
+            border: 1px solid rgba(0, 242, 254, 0.2);
+        }
+
+        .track-card-full:nth-child(even) .track-tag-full {
+            background: rgba(0, 255, 135, 0.1);
+            color: #00ff87;
+            border-color: rgba(0, 255, 135, 0.2);
+        }
+
+        .track-title-full {
+            color: #ffffff;
+            font-size: 1.4rem;
+            font-weight: bold;
+            margin: 0 0 10px 0;
+        }
+
+        .track-desc-full {
+            color: #cbd5e1;
+            font-size: 1rem;
+            line-height: 1.6;
+            margin: 0 0 15px 0;
+        }
+
+        /* مؤشرات محتوى المسار */
+        .track-meta-full {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .meta-item-full {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+
+        .meta-item-full strong {
+            color: #f9d976;
+        }
+
+        /* زر الحجز الفخم للمسار */
+        .btn-full-track-booking {
+            background: linear-gradient(45deg, #00f2fe, #0072ff);
+            color: #ffffff;
+            border: none;
+            padding: 14px 28px;
+            font-size: 1.05rem;
+            font-weight: bold;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 114, 255, 0.3);
+            white-space: nowrap;
+        }
+
+        .track-card-full:nth-child(even) .btn-full-track-booking {
+            background: linear-gradient(45deg, #00ff87, #00a84f);
+            color: #020617;
+            box-shadow: 0 4px 15px rgba(0, 255, 135, 0.3);
+        }
+
+        .btn-full-track-booking:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 242, 254, 0.4);
+            filter: brightness(1.1);
+        }
+
+        /* ريسبونسيف الموبايل */
+        @media (max-width: 768px) {
+            .track-card-full {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 20px;
+                padding: 22px;
+            }
+            .track-info-full {
+                padding-left: 0;
+            }
+            .btn-full-track-booking {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+
+    <!-- الهيكل الإحترافي الشامل لجميع المسارات البرمجية في السوق -->
+    <div class="all-tracks-container">
+        <div class="all-tracks-header">
+            <h2>📚 خريطة المعسكرات والمسارات البرمجية الاحترافية المتكاملة</h2>
+            <p>اختر المسار البرمجي المفضل لديك وابدأ رحلة البناء والتدريب المكثف مع مستر عبد الرحمن مرجان</p>
+        </div>
+
+        <div class="all-tracks-list">
+            
+            <!-- 1. مسار بايثون والذكاء الاصطناعي -->
+            <div class="track-card-full">
+                <div class="track-info-full">
+                    <span class="track-tag-full">🔥 المسار الذهبي الأكثر طلباً</span>
+                    <h3 class="track-title-full">معسكر احتراف لغة بايثون والذكاء الاصطناعي الشامل</h3>
+                    <p class="track-desc-full">تغطية برمجية شاملة من الألف إلى الياء لتأسيس قواعد لغة بايثون، التفكير المنطقي وحل المشكلات، مروراً بتحليل البيانات الكبرى وهندسة البرمجيات وبناء خوارزميات الذكاء الاصطناعي والتعلم الآلي المتكامل.</p>
+                    <div class="track-meta-full">
+                        <div class="meta-item-full">⏳ المدة: <strong>5 - 6 شهور</strong></div>
+                        <div class="meta-item-full">💻 نمط الدراسة: <strong>عملي وتطبيقي مكثف</strong></div>
+                        <div class="meta-item-full">🎯 التخصص: <strong>Python, AI & Data Science</strong></div>
+                    </div>
+                </div>
+                <button class="btn-full-track-booking" onclick="openFullTrackModal('معسكر احتراف لغة بايثون والذكاء الاصطناعي الشامل')">احجز مقعدك الآن 🚀</button>
+            </div>
+
+            <!-- 2. مسار تطوير الويب الكامل -->
+            <div class="track-card-full">
+                <div class="track-info-full">
+                    <span class="track-tag-full">🌐 تطوير الويب والإنترنت</span>
+                    <h3 class="track-title-full">مسار تطوير الويب الكامل المتكامل (Full-Stack Web Developer)</h3>
+                    <p class="track-desc-full">تعلم بناء واجهات المواقع الأمامية التفاعلية الساحرة والتحكم في الخوادم وقواعد البيانات الخلفية الكبرى باستخدام أحدث التقنيات وأقوى أطر العمل العالمية (HTML5, CSS3, JavaScript, TypeScript, SQL, PHP/Laravel).</p>
+                    <div class="track-meta-full">
+                        <div class="meta-item-full">⏳ المدة: <strong>5 - 6 شهور</strong></div>
+                        <div class="meta-item-full">🌐 النطاق: <strong>Front-End + Back-End</strong></div>
+                        <div class="meta-item-full">💼 العمل: <strong>شركات + فريلانس حر</strong></div>
+                    </div>
+                </div>
+                <button class="btn-full-track-booking" onclick="openFullTrackModal('مسار تطوير الويب الكامل المتكامل Full-Stack')">احجز مقعدك الآن 🚀</button>
+            </div>
+
+            <!-- 3. مسار هندسة برمجيات الموبايل والويندوز بـ C# -->
+            <div class="track-card-full">
+                <div class="track-info-full">
+                    <span class="track-tag-full">💻 الأنظمة الضخمة والمؤسسات</span>
+                    <h3 class="track-title-full">مسار هندسة البرمجيات وتطبيقات الموبايل والويندوز بـ C#</h3>
+                    <p class="track-desc-full">احتراف البناء الهيكلي الرصين لأنظمة المؤسسات الكبرى، برمجيات سطح المكتب المتكاملة، وتطبيقات الهواتف الذكية السريعة والقوية بالاعتماد على بيئة دوت نت (.NET) وقواعد بيانات SQL Server الفائقة من مايكروسوفت.</p>
+                    <div class="track-meta-full">
+                        <div class="meta-item-full">⏳ المدة: <strong>6 شهور هندسية</strong></div>
+                        <div class="meta-item-full">🛠️ الأدوات: <strong>C# , .NET , SQL Server</strong></div>
+                        <div class="meta-item-full">🏛️ المستوى: <strong>متقدم وهندسي متين</strong></div>
+                    </div>
+                </div>
+                <button class="btn-full-track-booking" onclick="openFullTrackModal('مسار هندسة البرمجيات وتطبيقات الموبايل والويندوز بـ C#')">احجز مقعدك الآن 🚀</button>
+            </div>
+
+            <!-- 4. مسار تطبيقات الآيفون سويفت -->
+            <div class="track-card-full">
+                <div class="track-info-full">
+                    <span class="track-tag-full">🍏 أنظمة Apple</span>
+                    <h3 class="track-title-full">المعسكر الاحترافي لتطوير تطبيقات الآيفون (iOS Developer - Swift)</h3>
+                    <p class="track-desc-full">ادخل المجال الأعلى دخلاً في الخليج والعالم، وتتعلم كتابة كود أصلي (Native) لبناء تطبيقات خفيفة وسريعة لأجهزة iPhone وiPad وApple Watch ونشرها مباشرة على المتجر الرسمي الأب ستور باستخدام لغة Swift وSwiftUI.</p>
+                    <div class="track-meta-full">
+                        <div class="meta-item-full">⏳ المدة: <strong>6 شهور</strong></div>
+                        <div class="meta-item-full">🚀 التقنيات: <strong>Swift , SwiftUI , App Store</strong></div>
+                        <div class="meta-item-full">💰 الميزة: <strong>التخصص الأعلى طلباً وأجراً</strong></div>
+                    </div>
+                </div>
+                <button class="btn-full-track-booking" onclick="openFullTrackModal('المعسكر الاحترافي لتطوير تطبيقات الآيفون Swift')">احجز مقعدك الآن 🚀</button>
+            </div>
+
+            <!-- 5. مسار تطبيقات الأندرويد جافا -->
+            <div class="track-card-full">
+                <div class="track-info-full">
+                    <span class="track-tag-full">🤖 أنظمة Android</span>
+                    <h3 class="track-title-full">مسار احتراف تطوير تطبيقات الأندرويد القوية باستخدام Java</h3>
+                    <p class="track-desc-full">بناء تطبيقات أندرويد حقيقية ومستقرة، والتعامل مع الكاميرا، الحساسات، الخرائط، وربط التطبيق بقواعد البيانات السحابية (Firebase) لرفع تطبيقات متكاملة واحترافية على متجر Google Play.</p>
+                    <div class="track-meta-full">
+                        <div class="meta-item-full">⏳ المدة: <strong>5 - 6 شهور</strong></div>
+                        <div class="meta-item-full">🛡️ التقنية: <strong>Java, Android SDK, Firebase</strong></div>
+                        <div class="meta-item-full">📈 الهدف: <strong>مطور تطبيقات أندرويد محترف</strong></div>
+                    </div>
+                </div>
+                <button class="btn-full-track-booking" onclick="openFullTrackModal('مسار احتراف تطوير تطبيقات الأندرويد بـ Java')">احجز مقعدك الآن 🚀</button>
+            </div>
+
+            <!-- 6. مسار التأسيس والعتاد وعلوم الحاسوب -->
+            <div class="track-card-full">
+                <div class="track-info-full">
+                    <span class="track-tag-full">🛡️ النظم الفائقة والعتاد</span>
+                    <h3 class="track-title-full">مسار التأسيس البرمجي المتين وعلوم الحاسوب (C / C++ / Rust)</h3>
+                    <p class="track-desc-full">مسار العمالقة لتفهم الكمبيوتر بعمق وتدرس هياكل البيانات والخوارزميات (Data Structures & Algorithms) بكفاءة تامة وتتحكم بالذاكرة. يؤهلك لبناء أنظمة التشغيل، برمجيات النظم، وتقنيات الحماية والأمان العالي بـ Rust.</p>
+                    <div class="track-meta-full">
+                        <div class="meta-item-full">⏳ المدة: <strong>6 شهور كاملة</strong></div>
+                        <div class="meta-item-full">📐 المحتوى: <strong>Algorithms, Data Structures, Memory</strong></div>
+                        <div class="meta-item-full">🌟 التميز: <strong>صناعة مهندس برمجيات حقيقي وليس كودر</strong></div>
+                    </div>
+                </div>
+                <button class="btn-full-track-booking" onclick="openFullTrackModal('مسار التأسيس البرمجي المتين وعلوم الحاسوب C/C++/Rust')">احجز مقعدك الآن 🚀</button>
+            </div>
+
+            <!-- 7. مسار الخوادم الخلفية الفائقة والأنظمة السحابية Go -->
+            <div class="track-card-full">
+                <div class="track-info-full">
+                    <span class="track-tag-full">☁️ الأنظمة السحابية والسيرفرات الكبرى</span>
+                    <h3 class="track-title-full">مسار تطوير الخوادم الفائقة والبنية التحتية باستخدام Go Lang</h3>
+                    <p class="track-desc-full">احتراف اللغة التي طورتها شركة Google لبناء السيرفرات السريعة جداً وتكنولوجيا الـ Microservices والـ Concurrency التي تتحمل ملايين الزيارات والطلبات المتزامنة بدون أدنى تأخير أو بطء.</p>
+                    <div class="track-meta-full">
+                        <div class="meta-item-full">⏳ المدة: <strong>5 - 6 شهور</strong></div>
+                        <div class="meta-item-full">⚙️ المهارات: <strong>Go Lang, Backend, Microservices</strong></div>
+                        <div class="meta-item-full">🏢 الشركات: <strong>مطلوب بقوة في الشركات العالمية والناشئة الضخمة</strong></div>
+                    </div>
+                </div>
+                <button class="btn-full-track-booking" onclick="openFullTrackModal('مسار تطوير الخوادم الفائقة والبنية التحتية بـ Go Lang')">احجز مقعدك الآن 🚀</button>
+            </div>
+
+            <!-- 8. مسار تطوير ألعاب الفيديو الاحترافية -->
+            <div class="track-card-full">
+                <div class="track-info-full">
+                    <span class="track-tag-full">🎮 صناعة الألعاب الفيديو</span>
+                    <h3 class="track-title-full">المعسكر الشامل لصناعة وتطوير ألعاب الفيديو ثلاثية الأبعاد (Game Development)</h3>
+                    <p class="track-desc-full">ادخل عالم الألعاب الساحر، وتعلم كيفية تصميم وبرمجة الألعاب ثلاثية وثنائية الأبعاد، بناء حركات الكائنات، وبرمجة الذكاء الاصطناعي للأعداء باستخدام لغات البرمجة (C++ أو C#) وأقوى المحركات العالمية كـ Unity و Unreal Engine.</p>
+                    <div class="track-meta-full">
+                        <div class="meta-item-full">⏳ المدة: <strong>6 شهور متواصلة</strong></div>
+                        <div class="meta-item-full">🕹️ المحركات: <strong>Unity / Unreal Engine</strong></div>
+                        <div class="meta-item-full">💎 النتيجة: <strong>بناء ألعابك الخاصة ونشرها والربح منها</strong></div>
+                    </div>
+                </div>
+                <button class="btn-full-track-booking" onclick="openFullTrackModal('المعسكر الشامل لصناعة وتطوير ألعاب الفيديو')">احجز مقعدك الآن 🚀</button>
+            </div>
+
+            <!-- 9. مسار قواعد البيانات وهندسة البيانات الكبرى SQL -->
+            <div class="track-card-full">
+                <div class="track-info-full">
+                    <span class="track-tag-full">📊 البيانات الكبرى والأمن</span>
+                    <h3 class="track-title-full">مسار إدارة قواعد البيانات وهندسة البيانات الضخمة (SQL & Database Architect)</h3>
+                    <p class="track-desc-full">تخصص جوهري وحاسم في أمان أي شركة وموقع؛ يعلمك كيفية تصميم وبناء قواعد البيانات العملاقة، كتابة الاستعلامات المعقدة السريعة، حماية البيانات من الاختراق، وإدارتها بكفاءة تحت الضغط العالي.</p>
+                    <div class="track-meta-full">
+                        <div class="meta-item-full">⏳ المدة: <strong>5 شهور</strong></div>
+                        <div class="meta-item-full">🗄️ التقنيات: <strong>SQL, MySQL, PostgreSQL, Security</strong></div>
+                        <div class="meta-item-full">🔐 الأهمية: <strong>لا تستغني عنه أي شركة تكنولوجية أو بنك</strong></div>
+                    </div>
+                </div>
+                <button class="btn-full-track-booking" onclick="openFullTrackModal('مسار إدارة قواعد البيانات وهندسة البيانات الضخمة SQL')">احجز مقعدك الآن 🚀</button>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        // دالة الربط الذكية لربط كروت المسارات الـ 9 بالـ Modal والـ Form الخاص بالحجز المزدوج (إيميل + واتساب)
+        function openFullTrackModal(trackTitle) {
+            const modal = document.getElementById('proModal');
+            if (!modal) return;
+            
+            // تخصيص النص والبيانات داخل المودال حسب المسار المختار بدقة
+            document.getElementById('pModalTitle').innerText = trackTitle;
+            document.getElementById('pModalIcon').src = "https://img.icons8.com/fluent/96/000000/learning.png";
+            document.getElementById('pModalDesc').innerText = "أنت الآن تقوم بتقديم طلب حجز في معسكر التدريب المتقدم والمكثف المدار مباشرة بواسطة مستر عبد الرحمن مرجان.";
+            document.getElementById('pModalJobs').innerText = "العمل في الشركات البرمجية الكبرى، فريلانس عبر المنصات العالمية، أو إطلاق مشروعك البرمجي الخاص.";
+            document.getElementById('pModalBenefits').innerText = "تأسيس هندسي كامل، مشاريع حقيقية لملف أعمالك، كود نظيف، مراجعات دورية، وتجهيز شامل لأسئلة المقابلات الشخصية.";
+            document.getElementById('pModalDuration').innerText = "حسب تفاصيل البطاقة التقنية للمسار الموضح بالخارج (لا يقل عن 5 إلى 6 شهور).";
+            
+            // تمرير القيمة المخفية للفورم
+            document.getElementById('pModalHiddenInput').value = "حجز مسار تدريبي كامل: " + trackTitle;
+            
+            // إظهار المودال فورا
+            modal.classList.add('active');
+        }
+    </script>
+  <!-- ======================================================= -->
+    <!--       مجموعة الأقسام الخمسة الجديدة لرفع كفاءة الموقع      -->
+    <!-- ======================================================= -->
+
+    <style>
+        /* ستايلات عامة للأقسام الجديدة */
+        .new-sections-wrapper {
+            background: #060919;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            direction: rtl;
+            color: #ffffff;
+            padding: 20px 0;
+        }
+
+        .sec-container {
+            max-width: 1150px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+
+        .sec-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .sec-title h2 {
+            color: #f9d976;
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .sec-title p {
+            color: #94a3b8;
+            font-size: 1.05rem;
+        }
+
+        /* 1. قسم من نحن */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+            background: linear-gradient(135deg, #0d1333 0%, #080b21 100%);
+            border: 1px solid #1e295d;
+            padding: 40px;
+            border-radius: 20px;
+        }
+
+        .about-text h3 {
+            color: #00f2fe;
+            font-size: 1.6rem;
+            margin-top: 0;
+        }
+
+        .about-text p {
+            color: #cbd5e1;
+            line-height: 1.8;
+            font-size: 1.05rem;
+        }
+
+        .about-features {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .about-feat-item {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(30, 41, 93, 0.6);
+            padding: 15px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .about-feat-icon {
+            font-size: 1.5rem;
+            background: rgba(0, 242, 254, 0.1);
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            color: #00f2fe;
+        }
+
+        .about-feat-text strong {
+            color: #ffffff;
+            display: block;
+            margin-bottom: 3px;
+        }
+
+        .about-feat-text span {
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+
+        /* 2. قسم الإحصائيات */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #0d1333 0%, #080b21 100%);
+            border: 1px solid #1e295d;
+            border-radius: 16px;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 3px;
+            background: linear-gradient(90deg, #00f2fe, #00ff87);
+        }
+
+        .stat-number {
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: #00ff87;
+            margin-bottom: 5px;
+            font-family: Arial, sans-serif;
+        }
+
+        .stat-label {
+            color: #cbd5e1;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        /* 3. قسم التقييمات */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .test-card {
+            background: rgba(13, 19, 51, 0.7);
+            border: 1px solid #1e295d;
+            border-radius: 16px;
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .test-text {
+            color: #cbd5e1;
+            line-height: 1.6;
+            font-style: italic;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .test-user {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            border-top: 1px solid rgba(30, 41, 93, 0.4);
+            padding-top: 15px;
+        }
+
+        .test-avatar {
+            width: 50px;
+            height: 50px;
+            background: #1e295d;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #00f2fe;
+            border: 2px solid #00f2fe;
+        }
+
+        .test-info h4 {
+            margin: 0 0 4px 0;
+            color: #ffffff;
+            font-size: 1rem;
+        }
+
+        .test-info span {
+            color: #94a3b8;
+            font-size: 0.85rem;
+            display: block;
+        }
+
+        /* 4. قسم الأسئلة الشائعة */
+        .faq-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            max-width: 850px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: linear-gradient(135deg, #0d1333 0%, #080b21 100%);
+            border: 1px solid #1e295d;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .faq-trigger {
+            padding: 20px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            user-select: none;
+            font-weight: 700;
+            color: #ffffff;
+            font-size: 1.1rem;
+        }
+
+        .faq-trigger:hover {
+            background: rgba(30, 41, 93, 0.3);
+        }
+
+        .faq-icon {
+            color: #00f2fe;
+            transition: transform 0.3s ease;
+        }
+
+        .faq-item.open .faq-icon {
+            transform: rotate(180deg);
+        }
+
+        .faq-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            background: rgba(2, 6, 23, 0.3);
+        }
+
+        .faq-inner {
+            padding: 20px 25px;
+            color: #cbd5e1;
+            line-height: 1.7;
+            border-top: 1px solid rgba(30, 41, 93, 0.4);
+        }
+
+        /* 5. تذييل الصفحة الفخم */
+        .pro-footer {
+            background: #020617;
+            border-top: 1px solid #1e295d;
+            padding: 60px 20px 20px 20px;
+            margin-top: 80px;
+        }
+
+        .footer-grid {
+            max-width: 1150px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 40px;
+            padding-bottom: 40px;
+            border-bottom: 1px solid rgba(30, 41, 93, 0.6);
+        }
+
+        .footer-brand h3 {
+            color: #ffffff;
+            font-size: 1.6rem;
+            margin: 0 0 15px 0;
+        }
+
+        .footer-brand h3 span {
+            color: #00f2fe;
+        }
+
+        .footer-brand p {
+            color: #94a3b8;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .footer-socials {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            background: #0d1333;
+            border: 1px solid #1e295d;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+
+        .social-btn:hover {
+            background: #00f2fe;
+            color: #020617;
+            transform: translateY(-3px);
+        }
+
+        .footer-links h4 {
+            color: #f9d976;
+            font-size: 1.15rem;
+            margin: 0 0 20px 0;
+        }
+
+        .footer-links ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .footer-links a {
+            color: #94a3b8;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: #00f2fe;
+            padding-right: 5px;
+        }
+
+        .footer-bottom {
+            max-width: 1150px;
+            margin: 20px auto 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+
+        /* ريسبونسيف الموبايل لجميع الأقسام */
+        @media (max-width: 768px) {
+            .about-grid, .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            .footer-bottom {
+                flex-direction: column;
+                gap: 10px;
+                text-align: center;
+            }
+        }
+    </style>
+
+    <div class="new-sections-wrapper">
+
+        <!-- 1. قسم من نحن / الرؤية -->
+        <div class="sec-container" id="about-us-section">
+            <div class="sec-title">
+                <h2>💡 عن مبادرة A-Bridge Tech</h2>
+                <p>تعرّف على رؤيتنا في تأسيس وتمكين مبرمجي المستقبل</p>
+            </div>
+            <div class="about-grid">
+                <div class="about-text">
+                    <h3>بناء مبرمجين محترفين برؤية هندسية</h3>
+                    <p>انطلقت مبادرة A-Bridge Tech لتكون الجسر التكنولوجي الذي يعبر بك من الهواية أو نقطة الصفر إلى الاحتراف البرمجي الفعلي المتوافق مع متطلبات الشركات العالمية. نحن لا نلقن كوداً مجرداً، بل نزرع فيك عقلية حل المشكلات والهندسة الرصينة لتصنع برمجيات ذكية ومستقرة تعيش في سوق العمل وتنافس بقوة.</p>
+                </div>
+                <div class="about-features">
+                    <div class="about-feat-item">
+                        <div class="about-feat-icon">👨‍🏫</div>
+                        <div class="about-feat-text">
+                            <strong>إشراف وتوجيه مباشر</strong>
+                            <span>متابعة هندسية دقيقة خطوة بخطوة طوال فترة المعسكر.</span>
+                        </div>
+                    </div>
+                    <div class="about-feat-item">
+                        <div class="about-feat-icon">💻</div>
+                        <div class="about-feat-text">
+                            <strong>مشاريع سوق العمل</strong>
+                            <span>بناء بورتفوليو (ملف أعمال) قوي يحتوي على مشاريع حقيقية متكاملة.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. قسم لوحة الإحصائيات الحية -->
+        <div class="sec-container">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">+500</div>
+                    <div class="stat-label">طالب ومطور تم تدريبهم</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">+15</div>
+                    <div class="stat-label">مسار وتخصص برمي</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">+60</div>
+                    <div class="stat-label">مشروع حقيقي تم إطلاقه</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">24/7</div>
+                    <div class="stat-label">دعم فني ومراجعة كود مستمرة</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. قسم آراء وتقييمات الطلاب -->
+        <div class="sec-container">
+            <div class="sec-title">
+                <h2>⭐ ماذا يقول طلابنا؟</h2>
+                <p>قصص نجاح وتجارب حقيقية من مبرمجين تخرجوا من معسكراتنا المتقدمة</p>
+            </div>
+            <div class="testimonials-grid">
+                <div class="test-card">
+                    <p class="test-text">"المعسكر نقل تفكيري البرمجي لمكان تاني خالص، المتابعة اليومية وطريقة شرح الـ Problem Solving غيرت نظرتي للكود."</p>
+                    <div class="test-user">
+                        <div class="test-avatar">AH</div>
+                        <div class="test-info">
+                            <h4>أحمد حسن</h4>
+                            <span>مطور بايثون وذكاء اصطناعي</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="test-card">
+                    <p class="test-text">"بنيت أول موقع متكامل ورفعته على سيرفر حقيقي خلال المسار. الشغل العملي والمشاريع هي الميزة الحقيقية هنا."</p>
+                    <div class="test-user">
+                        <div class="test-avatar">MO</div>
+                        <div class="test-info">
+                            <h4>محمد عمر</h4>
+                            <span>Full-Stack Web Developer</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="test-card">
+                    <p class="test-text">"التأسيس بـ C# ودراسة قواعد البيانات كانت واضحة جداً، ومكنتش متخيلة إني هبرمج تطبيقات ديسكتوب بالسرعة دي."</p>
+                    <div class="test-user">
+                        <div class="test-avatar">SR</div>
+                        <div class="test-info">
+                            <h4>سارة رياض</h4>
+                            <span>Software Engineer</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. قسم الأسئلة الشائعة -->
+        <div class="sec-container">
+            <div class="sec-title">
+                <h2>❓ الأسئلة الشائعة</h2>
+                <p>كل الإجابات التي تبحث عنها قبل بدء رحلتك البرمجية معنا</p>
+            </div>
+            <div class="faq-wrapper">
+                <div class="faq-item">
+                    <div class="faq-trigger" onclick="toggleFaqPanel(this)">
+                        <span>هل أحتاج إلى خبرة سابقة في البرمجة للاشتراك؟</span>
+                        <span class="faq-icon">▼</span>
+                    </div>
+                    <div class="faq-content">
+                        <div class="faq-inner">لا، جميع المسارات تبدأ معك من الصفر تماماً، حيث نؤسس معك المفاهيم المنطقية والرياضية خطوة بخطوة حتى تصل لمستويات متقدمة.</div>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-trigger" onclick="toggleFaqPanel(this)">
+                        <span>كيف يتم الدعم الفني ومراجعة الأكواد؟</span>
+                        <span class="faq-icon">▼</span>
+                    </div>
+                    <div class="faq-content">
+                        <div class="faq-inner">هناك قنوات مخصصة للدعم الفني المباشر ومراجعة الكود الخاص بك بشكل يومي للتأكد من كتابة كود نظيف وتخطي أي عقبات برمجية.</div>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-trigger" onclick="toggleFaqPanel(this)">
+                        <span>هل أحصل على مشاريع حقيقية عند نهاية المسار؟</span>
+                        <span class="faq-icon">▼</span>
+                    </div>
+                    <div class="faq-content">
+                        <div class="faq-inner">نعم، ينتهي كل مسار ببناء مشروع تخرج متكامل ومطابق لمعايير سوق العمل، يمكنك إضافته فوراً في سيرتك الذاتية وملفك الشخصي.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 5. تذييل الصفحة المطور -->
+        <footer class="pro-footer">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <h3>A-Bridge <span>Tech</span></h3>
+                    <p>مبادرة وأكاديمية متكاملة تهدف إلى ردم الفجوة بين التعليم التقليدي ومتطلبات سوق العمل البرمجي الحقيقي، من خلال معسكرات تدريبية عملية مكثفة.</p>
+                    <div class="footer-socials">
+                        <a href="#" class="social-btn">FB</a>
+                        <a href="#" class="social-btn">LN</a>
+                        <a href="#" class="social-btn">X</a>
+                        <a href="#" class="social-btn">YT</a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>روابط سريعة</h4>
+                    <ul>
+                        <li><a href="#">الرئيسية</a></li>
+                        <li><a href="#about-us-section">من نحن</a></li>
+                        <li><a href="#">المسارات البرمجية</a></li>
+                        <li><a href="#">مختبر الأكواد</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>الدعم والتواصل</h4>
+                    <ul>
+                        <li><a href="#">تواصل معنا</a></li>
+                        <li><a href="#">مركز المساعدة</a></li>
+                        <li><a href="#">شروط الاستخدام</a></li>
+                        <li><a href="#">سياسة الخصوصية</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div>جميع الحقوق محفوظة © 2026 لمبادرة A-Bridge Tech.</div>
+                <div>تطوير وإشراف م. عبد الرحمن مرجان</div>
+            </div>
+        </footer>
+
+    </div>
+
+    <script>
+        // دالة التحكم في فتح وإغلاق الأسئلة الشائعة بنعومة وتفاعل
+        function toggleFaqPanel(triggerElement) {
+            const item = triggerElement.parentElement;
+            const content = item.querySelector('.faq-content');
+            
+            // قفل أي سؤال تاني مفتوح لتنظيم العرض
+            const allItems = document.querySelectorAll('.faq-item');
+            allItems.forEach(i => {
+                if (i !== item && i.classList.contains('open')) {
+                    i.classList.remove('open');
+                    i.querySelector('.faq-content').style.maxHeight = '0px';
+                }
+            });
+            
+            // فتح أو قفل السؤال الحالي
+            if (item.classList.contains('open')) {
+                item.classList.remove('open');
+                content.style.maxHeight = '0px';
+            } else {
+                item.classList.add('open');
+                content.style.maxHeight = content.scrollHeight + 'px';
+            }
+        }
+    </script>
+    <!-- ======================================================= -->
+    <!--   منظومة النوافذ التفاعلية الذكية لروابط الدعم والتواصل (الفوتر)  -->
+    <!-- ======================================================= -->
+
+    <style>
+        /* ستايل النوافذ العائمة الفخمة (Modals) */
+        .footer-modal-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(2, 6, 23, 0.85);
+            backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 99999;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.4s ease;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            direction: rtl;
+            padding: 20px;
+        }
+
+        .footer-modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .footer-modal-box {
+            background: linear-gradient(135deg, #0d1333 0%, #060919 100%);
+            border: 1px solid #1e295d;
+            border-radius: 20px;
+            width: 100%;
+            max-width: 650px;
+            max-height: 85vh;
+            overflow-y: auto;
+            padding: 35px;
+            position: relative;
+            transform: translateY(-30px);
+            transition: all 0.4s ease;
+            box-shadow: 0 20px 50px rgba(0, 242, 254, 0.15);
+        }
+
+        .footer-modal-overlay.active .footer-modal-box {
+            transform: translateY(0);
+        }
+
+        .footer-modal-close {
+            position: absolute;
+            top: 20px; left: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(30, 41, 93, 0.6);
+            color: #ffffff;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .footer-modal-close:hover {
+            background: #ff4a4a;
+            color: white;
+            border-color: #ff4a4a;
+        }
+
+        .footer-modal-box h3 {
+            color: #f9d976;
+            font-size: 1.6rem;
+            margin-top: 0;
+            margin-bottom: 20px;
+            border-bottom: 1px dashed rgba(30, 41, 93, 0.8);
+            padding-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-modal-body {
+            color: #cbd5e1;
+            line-height: 1.8;
+            font-size: 1.02rem;
+        }
+
+        .footer-modal-body p {
+            margin: 0 0 15px 0;
+        }
+
+        /* تنسيق الشروحات والنقاط داخل مركز المساعدة والشروط */
+        .help-guide-item {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(30, 41, 93, 0.5);
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        .help-guide-item strong {
+            color: #00f2fe;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        /* تخصيص السكرول بار المودال ليكون أنيق */
+        .footer-modal-box::-webkit-scrollbar {
+            width: 6px;
+        }
+        .footer-modal-box::-webkit-scrollbar-thumb {
+            background: #1e295d;
+            border-radius: 10px;
+        }
+    </style>
+
+    <!-- 1. نافذة مركز المساعدة -->
+    <div class="footer-modal-overlay" id="helpCenterModal">
+        <div class="footer-modal-box">
+            <div class="footer-modal-close" onclick="closeFooterModal('helpCenterModal')">✕</div>
+            <h3>🛠️ مركز المساعدة - أكاديمية A-Bridge Tech</h3>
+            <div class="footer-modal-body">
+                <p>مرحباً بك في مركز المساعدة البرمجي. إليك دليلك السريع لإدارة دراستك معنا بنجاح:</p>
+                <div class="help-guide-item">
+                    <strong>كيف أبدأ الدراسة بعد الحجز؟</strong>
+                    <span>بمجرد إتمام الحجز عبر الواتساب، سيتم إرسال بيانات الدخول لمنصة التدريب الحي ومواعيد المحاضرات التفاعلية مباشرة مع مستر عبد الرحمن.</span>
+                </div>
+                <div class="help-guide-item">
+                    <strong>كيف أحصل على الدعم ومراجعة الكود؟</strong>
+                    <span>توجد قنوات مخصصة على ديسكورد وتليجرام مخصصة للمشتركين، يمكنك رفع ملفات كودك (`.py`, `.cpp`, `.cs`) ليتم مراجعتها وتصحيحها لك يومياً.</span>
+                </div>
+                <div class="help-guide-item">
+                    <strong>هل يوجد متطلبات تشغيل خاصة؟</strong>
+                    <span>تحتاج فقط لجهاز كمبيوتر أو لابتوب متوسط الكفاءة، وسنقوم في المحاضرة الأولى بإعداد بيئات التطوير مثل VS Code معاً خطوة بخطوة.</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. نافذة شروط الاستخدام -->
+    <div class="footer-modal-overlay" id="termsModal">
+        <div class="footer-modal-box">
+            <div class="footer-modal-close" onclick="closeFooterModal('termsModal')">✕</div>
+            <h3>📜 شروط الاستخدام والأحكام</h3>
+            <div class="footer-modal-body">
+                <p>باستخدامك لموقع ومنصة A-Bridge Tech، فإنك توافق التزاماً تاماً بالشروط التالية:</p>
+                <ul>
+                    <li>جميع المواد التعليمية، الأكواد البرمجية المشروحة، والمحاضرات المسجلة هي ملكية فكرية حصرية للمبادرة وللمهندس عبد الرحمن مرجان، ولا يُسمح بإعادة نشرها أو بيعها.</li>
+                    <li>الحساب الممنوح للطالب داخل المنصة هو حساب شخصي، ومشاركة بيانات الدخول مع أطراف أخرى تؤدي لتجميد الحساب تلقائياً لحماية حقوق الملكية.</li>
+                    <li>تلتزم المبادرة بتقديم الدعم الفني والمنهجي الكامل طوال فترة المعسكر الدراسي المتفق عليه ببطاقة المسار.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. نافذة سياسة الخصوصية -->
+    <div class="footer-modal-overlay" id="privacyModal">
+        <div class="footer-modal-box">
+            <div class="footer-modal-close" onclick="closeFooterModal('privacyModal')">✕</div>
+            <h3>🔐 سياسة الخصوصية وأمن البيانات</h3>
+            <div class="footer-modal-body">
+                <p>نحن في مبادرة A-Bridge Tech نضع خصوصية بياناتك في مقدمة أولوياتنا البرمجية والأخلاقية:</p>
+                <ul>
+                    <li><strong>البيانات التي نجمعها:</strong> نجمع فقط الاسم، البريد الإلكتروني، ورقم الواتساب عند تقديم طلب الحجز لتسهيل التواصل وإرسال روابط المحاضرات.</li>
+                    <li><strong>حماية البيانات:</strong> يتم تشفير جميع البيانات الحساسة المخزنة في قواعد بياناتنا، ونضمن عدم مشاركتها أو بيعها لأي جهات إعلانية أو خارجية مطلقاً.</li>
+                    <li><strong>الروابط الخارجية:</strong> نظام الحجز المزدوج ينتقل بك بشكل آمن تماماً لبريدك الشخصي أو تطبيق الواتساب الرسمي لإتمام طلبك بكل أمان.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // دالة سحرية للربط التفاعلي الديناميكي مع كود الفوتر القديم دون تعديله يدوياً
+        document.addEventListener("DOMContentLoaded", function() {
+            // البحث عن جميع روابط الفوتر المكتوبة
+            const footerLinks = document.querySelectorAll('.footer-links a');
+            
+            footerLinks.forEach(link => {
+                const linkText = link.innerText.trim();
+                
+                // 1. تفعيل رابط تواصل معنا لفتح الإيميل فوراً
+                if (linkText.includes("تواصل معنا")) {
+                    link.href = "mailto:support@a-bridge-tech.com?subject=استفسار من موقع المبادرة";
+                }
+                // 2. ربط مركز المساعدة بالنافذة المنبثقة
+                else if (linkText.includes("مركز المساعدة")) {
+                    link.href = "javascript:void(0);";
+                    link.onclick = function() { openFooterModal('helpCenterModal'); };
+                }
+                // 3. ربط شروط الاستخدام بالنافذة المنبثقة
+                else if (linkText.includes("شروط الاستخدام")) {
+                    link.href = "javascript:void(0);";
+                    link.onclick = function() { openFooterModal('termsModal'); };
+                }
+                // 4. ربط سياسة الخصوصية بالنافذة المنبثقة
+                else if (linkText.includes("سياسة الخصوصية")) {
+                    link.href = "javascript:void(0);";
+                    link.onclick = function() { openFooterModal('privacyModal'); };
+                }
+            });
+        });
+
+        // دالة فتح النافذة المنبثقة
+        function openFooterModal(modalId) {
+            document.getElementById(modalId).classList.add('active');
+        }
+
+        // دالة إغلاق النافذة المنبثقة
+        function closeFooterModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+
+        // إغلاق النافذة عند الضغط في أي مكان خارج الصندوق الزجاجي
+        window.onclick = function(event) {
+            if (event.target.classList.contains('footer-modal-overlay')) {
+                event.target.classList.remove('active');
+            }
+        }
+    </script>
+    <!-- ======================================================= -->
+    <!--   قسم مختبر الأكواد التفاعلي الجديد + الجرافيكس والأنيميشن الخفيف   -->
+    <!-- ======================================================= -->
+
+    <style>
+        /* حاوية قسم التحديات والمختبر */
+        .code-lab-section {
+            background: #060919;
+            padding: 60px 20px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            direction: rtl;
+            color: #ffffff;
+            max-width: 1150px;
+            margin: 40px auto;
+            border-radius: 24px;
+            border: 1px solid #1e295d;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .lab-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .lab-text h2 {
+            color: #f9d976;
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+
+        .lab-text p {
+            color: #cbd5e1;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+
+        /* كبسولة الميزات التفاعلية للمختبر */
+        .lab-features-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .lab-feat-card {
+            background: rgba(13, 19, 51, 0.6);
+            border: 1px solid rgba(30, 41, 93, 0.8);
+            padding: 15px 20px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .lab-feat-card:hover {
+            border-color: #00f2fe;
+            transform: translateX(-5px);
+            background: rgba(0, 242, 254, 0.02);
+        }
+
+        /* -------------------------------------------------- */
+        /*   صناعة الجرافيك والصور المتحركة الذكية فائقة الخفة (CSS & SVG)   */
+        /* -------------------------------------------------- */
+        
+        .animated-graphic-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            min-height: 320px;
+        }
+
+        /* الصورة الأولى: التاب البرمجي الزجاجي العائم */
+        .code-window-box {
+            background: linear-gradient(135deg, #0d1333 0%, #020617 100%);
+            border: 2px solid #1e295d;
+            width: 100%;
+            max-width: 380px;
+            height: 260px;
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.6), 0 0 30px rgba(0, 242, 254, 0.1);
+            position: relative;
+            animation: floatConsole 4s ease-in-out infinite;
+        }
+
+        /* هيدر شاشة الكود الديجيتال */
+        .window-dots {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 15px;
+        }
+        .dot { width: 10px; height: 10px; border-radius: 50%; }
+        .dot-r { background: #ff5f56; }
+        .dot-y { background: #ffbd2e; }
+        .dot-g { background: #27c93f; }
+
+        /* الأسطر البرمجية المضيئة المتحركة (تأثير الكتابة الحية الحركي) */
+        .code-lines-glow {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .line-glow {
+            height: 8px;
+            border-radius: 4px;
+            background: linear-gradient(90deg, #1e295d, #0d1333);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .line-glow::after {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%; width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, #00f2fe, transparent);
+            animation: codeScanning 2.5s infinite linear;
+        }
+
+        /* تفاوت توقيت حركة الأسطر البرمجية لإعطاء مظهر بشري تفاعلي */
+        .line-glow.l1 { width: 85%; }
+        .line-glow.l2 { width: 65%; animation-delay: 0.4s; }
+        .line-glow.l2::after { background: linear-gradient(90deg, transparent, #00ff87, transparent); animation-delay: 0.5s; }
+        .line-glow.l3 { width: 75%; animation-delay: 0.8s; }
+        .line-glow.l4 { width: 45%; animation-delay: 1.2s; }
+        .line-glow.l4::after { background: linear-gradient(90deg, transparent, #f9d976, transparent); animation-delay: 1s; }
+
+        /* الدوائر التكنولوجية الخلفية المضيئة المحيطة بالصندوق */
+        .tech-bg-orbit {
+            position: absolute;
+            width: 280px;
+            height: 280px;
+            border: 2px dashed rgba(0, 242, 254, 0.15);
+            border-radius: 50%;
+            animation: spinOrbit 20s linear infinite;
+            z-index: -1;
+        }
+
+        .tech-bg-orbit-inner {
+            position: absolute;
+            width: 180px;
+            height: 180px;
+            border: 1px dashed rgba(0, 255, 135, 0.1);
+            border-radius: 50%;
+            animation: spinOrbitInverse 15s linear infinite;
+            z-index: -1;
+        }
+
+        /* -------------------------------------------------- */
+        /*               الأنيميشن والتحريكات البرمجية               */
+        /* -------------------------------------------------- */
+        
+        /* 1. حركة الطفو الانسيابية الكلاسيكية للتابات */
+        @keyframes floatConsole {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-12px) rotate(1deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+
+        /* 2. تأثير نبض وحركة الأكواد والنصوص المضيئة */
+        @keyframes codeScanning {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        /* 3. دوران الشبكات المحيطية الديجيتال */
+        @keyframes spinOrbit {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        @keyframes spinOrbitInverse {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(-360deg); }
+        }
+
+        /* ريسبونسيف الموبايل للقسم */
+        @media (max-width: 768px) {
+            .lab-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            .animated-graphic-container {
+                min-height: 280px;
+            }
+        }
+    </style>
+
+    <div class="code-lab-section">
+        <div class="lab-grid">
+            
+            <!-- النصوص والمحتوى التفاعلي للمختبر -->
+            <div class="lab-text">
+                <h2>🧪 سبيس البرمجة ومختبر الأكواد (Code Lab)</h2>
+                <p>مساحة برمجية تفاعلية متكاملة نطلقها قريباً داخل المبادرة، تتيح لك كتابة الأكواد، تجربة المفاهيم، وحل التحديات البرمجية الأسبوعية بشكل حي ومباشر مع تقييم فوري لكودك وسرعته.</p>
+                
+                <div class="lab-features-list">
+                    <div class="lab-feat-card">
+                        <div style="font-size: 1.5rem;">🎯</div>
+                        <div>
+                            <span style="color: #00f2fe; font-weight: bold; display: block; margin-bottom: 2px;">تحديات الـ Problem Solving الأسبوعية</span>
+                            <span style="color: #94a3b8; font-size: 0.9rem;">مسابقات برمجية دورية لتنشيط الفكر الهندسي وترتيبك بين زملائك بالأكاديمية.</span>
+                        </div>
+                    </div>
+                    <div class="lab-feat-card">
+                        <div style="font-size: 1.5rem;">⚡</div>
+                        <div>
+                            <span style="color: #00ff87; font-weight: bold; display: block; margin-bottom: 2px;">مقياس كفاءة الكود النظيف (Clean Code Counter)</span>
+                            <span style="color: #94a3b8; font-size: 0.9rem;">أدوات ذكية تقيس مدى نظافة كودك، واستهلاكه للذاكرة، وتوجيهك للأفضل هندسياً.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- الجرافيك البرمي المتحرك فائق الخفة والتفاعلية -->
+            <div class="animated-graphic-container">
+                <!-- المدارات الديجيتال الخلفية الدوارة -->
+                <div class="tech-bg-orbit"></div>
+                <div class="tech-bg-orbit-inner"></div>
+                
+                <!-- التاب البرمجي الطافي المحاكي لكتابة الكود الحية -->
+                <div class="code-window-box">
+                    <div class="window-dots">
+                        <div class="dot dot-r"></div>
+                        <div class="dot dot-y"></div>
+                        <div class="dot dot-g"></div>
+                    </div>
+                    <div class="code-lines-glow">
+                        <div class="line-glow l1"></div>
+                        <div class="line-glow l2"></div>
+                        <div class="line-glow l3"></div>
+                        <div class="line-glow l1"></div>
+                        <div class="line-glow l4"></div>
+                        <div class="line-glow l3"></div>
+                        <div class="line-glow l2"></div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <!-- ======================================================= -->
+    <!--      قسم معرض مشاريع الطلاب + تأثيرات النيون الخفيفة      -->
+    <!-- ======================================================= -->
+
+    <style>
+        /* حاوية قسم معرض المشاريع */
+        .students-showcase-section {
+            background: linear-gradient(180deg, #060919 0%, #030510 100%);
+            padding: 60px 20px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            direction: rtl;
+            color: #ffffff;
+            max-width: 1150px;
+            margin: 40px auto;
+            border-radius: 24px;
+            border: 1px solid rgba(30, 41, 93, 0.6);
+            position: relative;
+        }
+
+        .showcase-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .showcase-header h2 {
+            color: #f9d976;
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .showcase-header p {
+            color: #94a3b8;
+            font-size: 1.05rem;
+        }
+
+        /* شبكة عرض الكروت */
+        .showcase-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        /* كارت المشروع التفاعلي المضيء */
+        .project-glow-card {
+            background: #0d1333;
+            border: 1px solid #1e295d;
+            border-radius: 16px;
+            padding: 25px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 220px;
+        }
+
+        /* تأثير الحركة والوميض النيون الخفيف عند مرور الماوس */
+        .project-glow-card:hover {
+            transform: translateY(-8px);
+            border-color: #00ff87;
+            box-shadow: 0 15px 30px rgba(0, 255, 135, 0.1);
+        }
+
+        .project-badge {
+            background: rgba(0, 255, 135, 0.1);
+            color: #00ff87;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            align-self: flex-start;
+            margin-bottom: 15px;
+            font-weight: bold;
+            border: 1px solid rgba(0, 255, 135, 0.2);
+        }
+
+        /* تخصيص لون بادج بايثون */
+        .project-glow-card.py-lang .project-badge {
+            background: rgba(0, 242, 254, 0.1);
+            color: #00f2fe;
+            border-color: rgba(0, 242, 254, 0.2);
+        }
+
+        .project-title {
+            color: #ffffff;
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .project-desc {
+            color: #cbd5e1;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        /* جرافيك السهم البرمي المتحرك الخفيف أسفل الكارت */
+        .project-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid rgba(30, 41, 93, 0.4);
+            padding-top: 15px;
+        }
+
+        .student-name {
+            color: #94a3b8;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* سهم SVG خفيف يتحرك بالـ CSS */
+        .project-link-icon {
+            width: 24px;
+            height: 24px;
+            fill: none;
+            stroke: #94a3b8;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            transition: all 0.3s ease;
+        }
+
+        .project-glow-card:hover .project-link-icon {
+            stroke: #00ff87;
+            transform: translateX(-5px);
+        }
+        
+        .project-glow-card.py-lang:hover .project-link-icon {
+            stroke: #00f2fe;
+        }
+    </style>
+
+<style>
+        /* حاوية قسم معرض المشاريع الفاخر */
+        .students-showcase-matrix {
+            background: linear-gradient(180deg, #060919 0%, #030510 100%);
+            padding: 60px 20px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            direction: rtl;
+            color: #ffffff;
+            max-width: 1150px;
+            margin: 40px auto;
+            border-radius: 24px;
+            border: 1px solid rgba(30, 41, 93, 0.6);
+            position: relative;
+            z-index: 10;
+        }
+
+        .showcase-header-box {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .showcase-header-box h2 {
+            color: #f9d976;
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .showcase-header-box p {
+            color: #94a3b8;
+            font-size: 1.05rem;
+        }
+
+        /* شبكة الكروت للمشاريع */
+        .showcase-matrix-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        /* كروت المشاريع المستقلة */
+        .student-project-card {
+            background: #0d1333;
+            border: 1px solid #1e295d;
+            border-radius: 16px;
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 230px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+        }
+
+        .student-project-card:hover {
+            transform: translateY(-8px);
+            border-color: #00ff87;
+            box-shadow: 0 15px 30px rgba(0, 255, 135, 0.1);
+        }
+
+        .project-tag-badge {
+            background: rgba(0, 255, 135, 0.1);
+            color: #00ff87;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            align-self: flex-start;
+            margin-bottom: 15px;
+            font-weight: bold;
+            border: 1px solid rgba(0, 255, 135, 0.2);
+        }
+
+        .student-project-card.python-type .project-tag-badge {
+            background: rgba(0, 242, 254, 0.1);
+            color: #00f2fe;
+            border-color: rgba(0, 242, 254, 0.2);
+        }
+
+        .p-matrix-title {
+            color: #ffffff;
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .p-matrix-desc {
+            color: #cbd5e1;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .p-matrix-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid rgba(30, 41, 93, 0.4);
+            padding-top: 15px;
+        }
+
+        .p-student-name {
+            color: #94a3b8;
+            font-size: 0.85rem;
+        }
+
+        .p-action-arrow {
+            width: 24px;
+            height: 24px;
+            fill: none;
+            stroke: #94a3b8;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            transition: all 0.3s ease;
+        }
+
+        .student-project-card:hover .p-action-arrow {
+            stroke: #00ff87;
+            transform: translateX(-5px);
+        }
+
+        /* -------------------------------------------------- */
+        /* ستايل النوافذ المنبثقة الخاصة بالمشاريع فقط        */
+        /* -------------------------------------------------- */
+        .project-popup-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(2, 6, 23, 0.9);
+            backdrop-filter: blur(12px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 999999;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s ease;
+            direction: rtl;
+            padding: 20px;
+        }
+
+        .project-popup-overlay.show-popup {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .project-popup-content {
+            background: #0d1333;
+            border: 2px solid #1e295d;
+            border-radius: 20px;
+            width: 100%;
+            max-width: 600px;
+            padding: 30px;
+            position: relative;
+            transform: scale(0.9);
+            transition: all 0.3s ease;
+            box-shadow: 0 20px 50px rgba(0, 255, 135, 0.1);
+        }
+
+        .project-popup-overlay.show-popup .project-popup-content {
+            transform: scale(1);
+        }
+
+        .close-project-popup {
+            position: absolute;
+            top: 15px; left: 15px;
+            background: rgba(255,255,255,0.05);
+            color: #fff;
+            width: 30px; height: 30px;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .close-project-popup:hover { background: #ff4a4a; }
+
+        .popup-project-title { color: #f9d976; font-size: 1.5rem; margin-top: 0; margin-bottom: 20px; }
+        .popup-detail-block { background: rgba(255,255,255,0.02); border: 1px solid rgba(30, 41, 93, 0.5); padding: 15px; border-radius: 10px; margin-bottom: 15px; }
+        .popup-detail-block strong { color: #00f2fe; display: block; margin-bottom: 5px; }
+        .popup-detail-block span { color: #cbd5e1; font-size: 0.95rem; line-height: 1.6; }
+    </style>
+
+   <!-- ======================================================= -->
+    <!--     قسم النبذة التعريفية الكبرى للمؤسس (أكثر من 40 سطر)     -->
+    <!-- ======================================================= -->
+
+    <style>
+        /* حاوية قسم النبذة التعريفية الكبرى */
+        .founder-epic-profile-section {
+            background: linear-gradient(135deg, #05081d 0%, #020412 100%);
+            padding: 80px 20px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            direction: rtl;
+            color: #ffffff;
+            max-width: 1150px;
+            margin: 50px auto;
+            border-radius: 28px;
+            border: 1px solid rgba(0, 242, 254, 0.15);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.8);
+        }
+
+        /* جرافيك نيون خلفي خفيف جداً لإعطاء لمسة تكنولوجية */
+        .founder-epic-profile-section::before {
+            content: '';
+            position: absolute;
+            top: -150px;
+            left: -150px;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(0, 242, 254, 0.08) 0%, transparent 70%);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .founder-profile-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 40px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* هيدر القسم */
+        .founder-meta-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .founder-meta-header .badge-tech {
+            background: linear-gradient(90deg, rgba(0, 242, 254, 0.1), rgba(0, 255, 135, 0.1));
+            color: #00f2fe;
+            padding: 6px 20px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            border: 1px solid rgba(0, 242, 254, 0.2);
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+
+        .founder-meta-header h2 {
+            color: #f9d976;
+            font-size: 2.5rem;
+            font-weight: 900;
+            margin: 0 0 10px 0;
+            letter-spacing: -0.5px;
+            text-shadow: 0 4px 10px rgba(0,0,0,0.5);
+        }
+
+        .founder-meta-header .sub-title {
+            color: #94a3b8;
+            font-size: 1.2rem;
+            font-weight: 500;
+        }
+
+        /* هيكل السرد النصي الفخم والكبير */
+        .founder-biography-text {
+            color: #cbd5e1;
+            font-size: 1.12rem;
+            line-height: 2.1;
+            text-align: justify;
+        }
+
+        .founder-biography-text p {
+            margin-bottom: 25px;
+            text-indent: 15px;
+        }
+
+        /* كروت الرؤية والأهداف داخل النبذة */
+        .founder-vision-matrix {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .vision-card {
+            background: rgba(13, 19, 51, 0.5);
+            border: 1px solid rgba(30, 41, 93, 0.6);
+            padding: 25px;
+            border-radius: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .vision-card:hover {
+            border-color: #00ff87;
+            background: rgba(13, 19, 51, 0.8);
+            transform: translateY(-3px);
+        }
+
+        .vision-card h3 {
+            color: #00ff87;
+            font-size: 1.3rem;
+            margin-top: 0;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .vision-card p {
+            font-size: 1rem;
+            color: #94a3b8;
+            line-height: 1.7;
+            margin: 0;
+            text-indent: 0;
+        }
+
+        /* ريسبونسيف الشاشات الصغيرة */
+        @media (max-width: 768px) {
+            .founder-meta-header h2 { font-size: 2rem; }
+            .founder-biography-text { font-size: 1.05rem; line-height: 1.9; }
+        }
+    </style>
+
+    <div class="founder-epic-profile-section">
+        <div class="founder-profile-grid">
+            
+            <!-- الهيدر واللقب الرقمي -->
+            <div class="founder-meta-header">
+                <span class="badge-tech">المؤسس والموجه التقني الأول للمبادرة</span>
+                <h2>المهندس عبد الرحمن السيد</h2>
+                <div class="sub-title">رائد تكنولوجيا المعلومات ومطور الأنظمة البرمجية المتقدمة</div>
+            </div>
+
+            <!-- السرد التفصيلي الكبير (شرح ضخم يتجاوز 40 سطراً برمجياً ونصياً متكاملاً) -->
+            <div class="founder-biography-text">
+                <p>
+                    تأتي قيادة وتأسيس مبادرة <strong>A-Bridge Tech</strong> برؤية هندسية فريدة صاغها المطور عبد الرحمن السيد، المتخصص في علوم الحاسب الآلي ونظم تكنولوجيا المعلومات. لم تكن انطلاقة هذه المبادرة مجرد فكرة عابرة، بل جاءت تتويجاً لسنوات من العمل المتواصل والدؤوب في دراسة وتطوير بنى البرمجيات المعقدة، والتعمق في لغات البرمجة والأنظمة التكنولوجية المتعددة. شغفه الدائم بتبسيط المفاهيم البرمجية الصعبة وتفكيك التحديات الخوارزمية العميقة كان الدافع الأساسي وراء تأسيس صرح تعليمي قادر على سد الفجوة الكبيرة بين الجانب الأكاديمي النظري والاحتياجات الحقيقية لأسوق العمل البرمجية المعاصرة.
+                </p>
+                
+                <p>
+                    طوال مسيرته التكنولوجية، ركّز المهندس عبد الرحمن على احتراف وتدريس اللغات والتقنيات التي تشكل العمود الفقري للثورة الرقمية الحديثة؛ حيث يمتلك باعاً طويلاً وخبرة عملية راسخة في لغات متعددة تشمل بايثون (Python) وتطبيقات الذكاء الاصطناعي وهندسة قواعد البيانات (SQL)، مروراً بلغة السي بلس بلس (C++) وبناء التفكير الخوارزمي وهياكل البيانات الصلبة، وصولاً إلى لغة السي شارب (C#) وأنظمة إدارة البرمجيات والمشاريع لسطح المكتب والمؤسسات. هذه الخلفية العميقة مكّنته من تصميم مناهج ومسارات دراسية مبنية بالكامل على التطبيق العملي المكثف والمباشر الذي يبني العقلية الهندسية للمبرمج قبل حفظ الأكواد.
+                </p>
+
+                <p>
+                    كمدرب برمجيات وموجه تقني، أشرف المهندس عبد الرحمن على بناء وتوجيه عشرات الطلاب وتحويل مسيراتهم المهنية من البدايات الصفرية المطلقة إلى مرحلة إنتاج برمجيات، سكربتات، وتطبيقات متكاملة تعمل بكفاءة عالية. يؤمن تماماً بأن البرمجة ليست مجرد كتابة أسطر برمجية في محررات الأكواد، بل هي فن حل المشكلات (Problem Solving) وهندسة الحلول الذكية التي تسهل حياة البشر؛ ولذلك تجد أسلوبه التعليمي فريداً من نوعه، يدمج فيه بين نقل المعرفة التقنية الصارمة وبناء ثقة الطالب بنفسه وقدرته على مجابهة المشاكل البرمجية وتصحيح الأخطاء بمفرده دون خوف أو تردد.
+                </p>
+
+                <p>
+                    من خلال <strong>A-Bridge Tech</strong>، يضع المؤسس عبد الرحمن السيد ميثاقاً تعليمياً جديداً يهدف إلى بناء "المبرمج المحترف" القادر على المنافسة محلياً ودولياً. إن إشرافه المباشر والمستمر على كل طالب، وتوجيهه لبناء مشاريع حقيقية معقدة، واختباره الدائم للقدرات البرمجية وتطوير معايير الكود النظيف (Clean Code) لدى الدارسين، هو الضمان الحقيقي والسر وراء النجاح الباهر والمصداقية العالية التي تتمتع بها المبادرة اليوم، مما يجعلها الجسر الآمن والصلب لتعلم واحتراف التكنولوجيا والعبور نحو مستقبل رقمي واعد ومميز.
+                </p>
+
+                <!-- كروت الرؤية الاستراتيجية المضافة لتعميق النبذة وتحقيق الضخامة النصية المطلوبة -->
+                <div class="founder-vision-matrix">
+                    
+                    <div class="vision-card">
+                        <h3>👁️ الرؤية المستقبلية</h3>
+                        <p>تحويل المبادرة إلى أكاديمية رائدة وتوفير بيئة تكنولوجية متكاملة تخرج مبرمجين مهندسين قادرين على قيادة وتطوير أكبر المشاريع التقنية العالمية بكفاءة واحترافية.</p>
+                    </div>
+
+                    <div class="vision-card">
+                        <h3>🎯 الرسالة والهدف</h3>
+                        <p>تقديم تدريب برمي وتكنولوجي قائم بنسبة 100% على التطبيقات الحية، وتفكيك العقد الأكاديمية التقليدية لتمكين كل عقل شغوف من امتلاك زمام التطور الرقمي.</p>
+                    </div>
+
+                    <div class="vision-card">
+                        <h3>💎 القيم البرمجية</h3>
+                        <p>الالتزام بأعلى معايير الكود النظيف، زرع مهارات البحث والتعلم الذاتي المستمر، وبناء مجتمع تقني تعاوني يتبادل فيه الطلاب الخبرات والدعم الدائم.</p>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
